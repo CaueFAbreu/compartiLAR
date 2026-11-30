@@ -72,6 +72,8 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - [x] Gerador do documento no repositório (`docs/gerador/`, docx + marked; PDF pelo Word):
   `cd docs/gerador`, `npm install`, `npm run entrega02 -- --video=URL`, `npm run pdf02`
   → `entrega/compartiLAR-Entrega02.docx` e `.pdf` (17 páginas). Sem o --video, sai "[LINK VIDEO PENDENTE]".
+- [x] CI no GitHub Actions (`.github/workflows/ci.yml`): backend (tsc, lint, testes, build,
+  migrate deploy, seed) e frontend (lint, build); passos simulados num clone limpo, todos ok
 - [ ] Regerar o documento com o link do vídeo (quando o João mandar) e enviar
 - [ ] Vídeo de demonstração (João?) e envio
 

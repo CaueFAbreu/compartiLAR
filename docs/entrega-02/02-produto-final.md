@@ -73,17 +73,18 @@ As telas seguem o protótipo de baixa fidelidade validado com os estudantes na E
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router e Leaflet (mapas do OpenStreetMap) |
 | Backend | Node.js 22, TypeScript, Express 5, Zod (validação), JWT (sessão) e bcrypt (hash de senhas) |
 | Dados | Prisma ORM com SQLite |
-| Qualidade | Jest e Supertest (testes automatizados) e ESLint (análise estática) |
+| Qualidade | Jest e Supertest (testes automatizados), ESLint (análise estática) e GitHub Actions (integração contínua) |
 | Gestão | Git e GitHub (código e documentação) e Jira (planejamento das sprints) |
 
 O backend segue a arquitetura em camadas descrita na seção 1.1. O schema do banco de dados foi derivado do modelo conceitual da Entrega 01 e contém as 20 entidades, inclusive as das histórias que ainda não foram implementadas.
 
 ## 2.6 Qualidade
 
-A qualidade do MVP foi verificada em três níveis:
+A qualidade do MVP foi verificada em quatro níveis:
 
 - **Testes automatizados:** 106 testes unitários e de rotas cobrem as regras de negócio das histórias implementadas, inclusive os fluxos de extensão dos casos de uso (seção 1.4).
 - **Análise estática:** o ESLint e o compilador TypeScript, em modo estrito, verificam o backend e o frontend sem erros.
+- **Integração contínua:** a cada envio de código ao GitHub, o GitHub Actions instala as dependências do zero e executa a verificação de tipos, a análise estática, os testes, a compilação do backend e do frontend, as migrations e a carga dos dados de demonstração. O resultado aparece no selo do `README.md`.
 - **Teste de ponta a ponta no navegador:** um roteiro automatizado percorre o caminho principal no navegador (cadastro, confirmação, anúncio, busca, login e interesse). Esse teste encontrou um defeito que os testes unitários não detectavam: o formulário de anúncio era enviado antes da última etapa. O defeito foi corrigido, e o roteiro passou a verificar esse caso.
 
 ## 2.7 Simplificações em relação ao planejamento

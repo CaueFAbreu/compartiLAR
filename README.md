@@ -1,5 +1,7 @@
 # compartiLAR
 
+[![CI](https://github.com/CaueFAbreu/compartiLAR/actions/workflows/ci.yml/badge.svg)](https://github.com/CaueFAbreu/compartiLAR/actions/workflows/ci.yml)
+
 > Encontre sua república, seu quarto ou alguém para dividir o aluguel perto da UFU.
 
 O **compartiLAR** é uma plataforma web para estudantes da Universidade Federal de Uberlândia (UFU) encontrarem moradia:
@@ -155,7 +157,7 @@ Os diagramas são versionados como código em [docs/diagramas/](docs/diagramas/)
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router, Leaflet (mapas com OpenStreetMap) |
 | Backend | Node.js 22, TypeScript, Express 5, Zod, JWT, bcrypt, arquitetura em camadas |
 | Dados | Prisma ORM com SQLite no MVP (PostgreSQL previsto) |
-| Qualidade | Jest, Supertest, ESLint |
+| Qualidade | Jest, Supertest, ESLint e GitHub Actions (CI: tipos, lint, testes e build a cada push) |
 
 ## Gestão do projeto
 
