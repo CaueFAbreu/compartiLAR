@@ -3,7 +3,7 @@
     "anunciante": { "nome": "Lucas Ferreira", "email": "lucas.demo@ufu.br", "telefone": "(34) 90000-0001" },
     "tipo": "REPUBLICA",
     "modalidade": "VAGAS",
-    "titulo": "Rep. Os Calouros, 5 min a pé do Santa Mônica",
+    "titulo": "Rep. Os Calouros, 7 min a pé do Santa Mônica",
     "descricao": "Casa com 5 quartos, quintal e churrasqueira. Ambiente tranquilo durante a semana, rolê às sextas. Faxineira a cada 15 dias.",
     "endereco": { "logradouro": "Rua Ituiutaba", "numero": "150", "bairro": "Santa Mônica", "cep": "38408-180", "complemento": null },
     "latitude": -18.9201,

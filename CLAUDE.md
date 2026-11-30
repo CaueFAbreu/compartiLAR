@@ -49,7 +49,7 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - [x] Esqueleto do backend (Express 5, Prisma 6/SQLite com schema completo do ER, Jest,
   ESLint) e seed de campi, cursos e comodidades
 - [x] Parte do João definida (opção C), página: https://claude.ai/artifact/8t9S8vXN6fvWQaHQcH9YCG
-  - seg 30/11 22h: coordenadas dos campi; ter 01/12 12h: `dados-demo.json` (12 moradias,
+  - [x] seg 30/11: coordenadas dos campi (recebidas e aplicadas no seed; o seed recalcula as distâncias); ter 01/12 12h: `dados-demo.json` (12 moradias,
     formato na página); ter 15h: roteiro; ter 22h: teste manual + link do vídeo
 - [x] Seed que carrega `backend/prisma/dados-demo.json` (ou `dados-demo.exemplo.json` se não
   existir); validar sem banco: `npm run demo:validar`; contas de demo com senha `demo1234`

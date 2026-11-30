@@ -3,6 +3,7 @@
 import { PrismaClient } from '@prisma/client';
 import { repositoriosPrisma } from '../src/container';
 import { MoradiaService } from '../src/services/MoradiaService';
+import { CalculadoraDistancia } from '../src/shared/CalculadoraDistancia';
 import { SenhaHasher } from '../src/shared/SenhaHasher';
 import { arquivoDemo, lerDadosDemo } from './demo';
 
@@ -11,12 +12,12 @@ const prisma = new PrismaClient();
 /** Senha das contas de demonstração (todas as contas criadas pelo seed). */
 const SENHA_DEMO = 'demo1234';
 
-// Coordenadas da entrada principal de cada campus (a conferir pelo João, tarefa 1).
+// Coordenadas da entrada principal de cada campus, conferidas no Google Maps por João Pedro (30/11/2026).
 const campi = [
-  { nome: 'Santa Mônica', latitude: -18.9186, longitude: -48.2583 },
-  { nome: 'Umuarama', latitude: -18.8843, longitude: -48.2589 },
-  { nome: 'Educação Física', latitude: -18.9046, longitude: -48.2712 },
-  { nome: 'Glória', latitude: -18.958, longitude: -48.206 },
+  { nome: 'Santa Mônica', latitude: -18.918, longitude: -48.2602 },
+  { nome: 'Umuarama', latitude: -18.8844, longitude: -48.2581 },
+  { nome: 'Educação Física', latitude: -18.9081, longitude: -48.2643 },
+  { nome: 'Glória', latitude: -18.9438, longitude: -48.2139 },
 ];
 
 const cursosPorCampus: Record<string, string[]> = {
@@ -90,9 +91,31 @@ async function moradiasDeDemonstracao() {
   console.log(`Demonstração: ${criadas} moradias novas de ${itens.length} em ${arquivo.split(/[\\/]/).pop()}.`);
 }
 
+/**
+ * Recalcula a distância de todas as moradias até todos os campi. Necessário quando as coordenadas
+ * de um campus mudam, porque a distância fica gravada no momento do anúncio (RN02).
+ */
+async function recalcularDistancias() {
+  const [todosCampi, moradias] = await Promise.all([
+    prisma.campus.findMany(),
+    prisma.moradia.findMany({ select: { id: true, latitude: true, longitude: true } }),
+  ]);
+  for (const m of moradias) {
+    for (const c of todosCampi) {
+      const distanciaMetros = CalculadoraDistancia.haversineMetros(m, c);
+      await prisma.distanciaCampus.upsert({
+        where: { moradiaId_campusId: { moradiaId: m.id, campusId: c.id } },
+        update: { distanciaMetros },
+        create: { moradiaId: m.id, campusId: c.id, distanciaMetros },
+      });
+    }
+  }
+}
+
 async function main() {
   await dadosDeReferencia();
   await moradiasDeDemonstracao();
+  await recalcularDistancias();
   const [nCampi, nCursos, nComodidades, nMoradias] = await Promise.all([
     prisma.campus.count(),
     prisma.curso.count(),
