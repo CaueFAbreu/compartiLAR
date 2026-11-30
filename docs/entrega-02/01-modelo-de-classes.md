@@ -20,18 +20,26 @@ Os serviços dependem das **interfaces** dos repositórios e do `EmailService`, 
 O modelo está dividido em três diagramas, versionados como código em [docs/diagramas/](../diagramas/):
 
 1. **Domínio** ([classes-dominio.puml](../diagramas/classes-dominio.puml)): as entidades com atributos e relacionamentos. Elas correspondem uma a uma às entidades do modelo conceitual. A especialização de `Usuario` em `Estudante` e `Proprietario` é representada por associação 1 para 0..1, como no modelo ER, porque o ORM não mapeia herança de tabelas.
-2. **Serviços de contas, anúncios e busca** ([classes-servicos-1.puml](../diagramas/classes-servicos-1.puml)).
-3. **Serviços de contato, convivência e confiança** ([classes-servicos-2.puml](../diagramas/classes-servicos-2.puml)).
+2. **Contas, anúncios e busca** ([classes-servicos-1.puml](../diagramas/classes-servicos-1.puml)): controllers, services, componentes de apoio e repositórios dos épicos 1 a 3.
+3. **Contato, convivência e confiança** ([classes-servicos-2.puml](../diagramas/classes-servicos-2.puml)): controllers, services, componentes de apoio e repositórios dos épicos 4 a 6.
 
+Nos diagramas, `+` indica método público e `-` (quadrado vermelho) indica método privado; métodos sublinhados são estáticos. Setas contínuas indicam dependência por associação (o serviço recebe o repositório no construtor) e setas tracejadas indicam uso.
+
+<!-- paisagem -->
+<!-- fonte: Elaborado pelos autores (2026). -->
 ![Modelo de classes: domínio](../diagramas/classes-dominio.png)
 
+<!-- paisagem -->
+<!-- fonte: Elaborado pelos autores (2026). -->
 ![Modelo de classes: contas, anúncios e busca](../diagramas/classes-servicos-1.png)
 
+<!-- paisagem -->
+<!-- fonte: Elaborado pelos autores (2026). -->
 ![Modelo de classes: contato, convivência e confiança](../diagramas/classes-servicos-2.png)
 
 ## 1.3 Rastreabilidade de requisitos
 
-A tabela indica, para cada história de usuário, os métodos que a implementam e a rota da API que os expõe. A coluna **MVP** indica se a história foi implementada na versão entregue.
+O quadro a seguir indica, para cada história de usuário, os métodos que a implementam e as rotas da API que os expõem. Os nomes são os mesmos do código-fonte. A coluna **MVP** indica se a história foi implementada na versão entregue; as demais estão projetadas no modelo de classes e ficam para as próximas versões.
 
 <!-- quadro: Rastreabilidade entre histórias de usuário e métodos -->
 | História | Métodos (Service) | Rotas da API | MVP |
@@ -58,4 +66,14 @@ A tabela indica, para cada história de usuário, os métodos que a implementam 
 
 > **Encerrar a sessão (US03):** a sessão é um token JWT sem estado no servidor, válido por 8 horas. Sair do sistema descarta o token no cliente.
 
-> A coluna MVP será revisada ao final da implementação para refletir exatamente o que foi entregue.
+## 1.4 Testes automatizados por história
+
+Cada história implementada tem testes unitários dos services (com repositórios em memória) e testes das rotas HTTP. Ao todo são 106 testes automatizados, todos passando na versão entregue.
+
+<!-- quadro: Testes automatizados de cada história implementada -->
+| História | Arquivos de teste | O que verificam |
+|---|---|---|
+| US01 e US03 | `AuthService.test.ts` (26), `auth.test.ts` (7) | Domínio `ufu.br`, política de senha, e-mail repetido, código expirado e tentativas, login de conta pendente ou suspensa, bloqueio após 5 falhas, redefinição de senha |
+| US05 | `MoradiaService.test.ts` (12), `moradias.test.ts` (8) | Fotos de 1 a 10, vagas e imóvel inteiro, comodidades, distância até os campi, anúncio de proprietário aguardando verificação |
+| US07, US08 e US09 | `BuscaService.test.ts` (19), `CalculadoraDistancia.test.ts` (15) | Filtros combinados, RN01 (valor total e "a partir de"), RN02 (distância e tempo a pé), ordenação, paginação, localização aproximada, detalhes sem endereço exato |
+| US10 | `InteresseService.test.ts` (13), `interesses.test.ts` (4) | Interesse no próprio anúncio, interesse repetido, vaga ocupada, falha no envio do e-mail, cancelamento |

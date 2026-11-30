@@ -1,0 +1,14 @@
+{
+  "name": "compartilar-gerador-documentos",
+  "private": true,
+  "type": "module",
+  "description": "Gera o documento das entregas (DOCX no padrão ABNT e PDF) a partir dos arquivos Markdown de docs/",
+  "scripts": {
+    "entrega02": "node gerar-documento.mjs entrega-02.json",
+    "pdf02": "powershell -ExecutionPolicy Bypass -File gerar-pdf.ps1 ../../entrega/compartiLAR-Entrega02.docx"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "marked": "^15.0.12"
+  }
+}

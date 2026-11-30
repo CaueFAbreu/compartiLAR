@@ -1,5 +1,5 @@
 @startuml classes-servicos-2
-!pragma layout elk
+!pragma layout smetana
 skinparam shadowing false
 skinparam dpi 150
 skinparam defaultFontName Arial
@@ -9,6 +9,7 @@ skinparam classBorderColor #333333
 skinparam arrowColor #333333
 skinparam packageStyle rectangle
 hide empty members
+left to right direction
 
 title compartiLAR - Modelo de Classes de Projeto (3/3): Contato, Convivência e Confiança
 

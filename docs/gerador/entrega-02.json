@@ -1,0 +1,11 @@
+{
+  "disciplina": "Engenharia de Software – Prof. Fabiano Azevedo Dorça",
+  "autores": ["CAUÊ FERNANDO FARIA ABREU – 12421BCC064", "JOÃO PEDRO DE MORAES E MENEZES – 12421BCC087"],
+  "titulo": "compartiLAR: plataforma de moradia compartilhada para estudantes da UFU",
+  "subtitulo": "Entrega 02: modelo de classes e produto mínimo viável",
+  "cidade": "Uberlândia",
+  "ano": 2026,
+  "arquivos": ["../entrega-02/01-modelo-de-classes.md", "../entrega-02/02-produto-final.md"],
+  "saida": "../../entrega/compartiLAR-Entrega02.docx",
+  "substituicoes": {}
+}

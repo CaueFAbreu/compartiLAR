@@ -1,5 +1,5 @@
 @startuml classes-servicos-1
-!pragma layout elk
+!pragma layout smetana
 skinparam shadowing false
 skinparam dpi 150
 skinparam defaultFontName Arial
@@ -9,6 +9,7 @@ skinparam classBorderColor #333333
 skinparam arrowColor #333333
 skinparam packageStyle rectangle
 hide empty members
+left to right direction
 
 title compartiLAR - Modelo de Classes de Projeto (2/3): Contas, Anúncios e Busca
 
