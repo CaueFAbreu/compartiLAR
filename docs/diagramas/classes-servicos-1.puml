@@ -16,10 +16,15 @@ package "Controllers (HTTP)" {
   class AuthController {
     + cadastrarEstudante(req, res)
     + confirmarEmail(req, res)
+    + reenviarCodigo(req, res)
     + cadastrarProprietario(req, res)
     + login(req, res)
     + solicitarRedefinicaoSenha(req, res)
     + redefinirSenha(req, res)
+    + sessao(req, res)
+  }
+  class CatalogoController {
+    + campi(req, res)
   }
   class PerfilController {
     + obter(req, res)
@@ -44,13 +49,20 @@ package "Controllers (HTTP)" {
 package "Services (regras de negócio)" {
   class AuthService {
     + cadastrarEstudante(dados : CadastroEstudanteDTO) : Usuario
-    + confirmarEmail(email : string, codigo : string) : void
+    + confirmarEmail(email : string, codigo : string) : SessaoDTO
+    + reenviarCodigoConfirmacao(email : string) : void
     + cadastrarProprietario(dados : CadastroProprietarioDTO) : Usuario
     + login(email : string, senha : string) : SessaoDTO
     + solicitarRedefinicaoSenha(email : string) : void
     + redefinirSenha(email : string, codigo : string, novaSenha : string) : void
     - validarEmailInstitucional(email : string) : void
+    - validarSenha(senha : string) : void
     - gerarCodigo(usuarioId : number, tipo : TipoCodigo) : string
+    - verificarCodigo(usuario : Usuario, tipo : TipoCodigo, codigo : string) : void
+    - criarSessao(usuario : Usuario) : SessaoDTO
+  }
+  class CatalogoService {
+    + listarCampi() : CampusComCursos[]
   }
   class PerfilService {
     + obterPerfil(usuarioId : number) : PerfilDTO
@@ -82,6 +94,11 @@ package "Componentes de apoio" {
     + gerar(usuario : Usuario) : string
     + verificar(token : string) : PayloadToken
   }
+  class LimitadorTentativas {
+    + verificar(chave : string) : void
+    + registrarFalha(chave : string) : void
+    + limpar(chave : string) : void
+  }
   class SenhaHasher {
     + gerarHash(senha : string) : string
     + comparar(senha : string, hash : string) : boolean
@@ -102,9 +119,9 @@ package "Repositories (acesso a dados, Prisma)" {
   }
   interface CodigoRepository {
     + criar(dados) : CodigoVerificacao
-    + buscarValido(usuarioId : number, tipo : TipoCodigo) : CodigoVerificacao
-    + registrarTentativa(id : number) : void
-    + remover(id : number) : void
+    + buscarAtual(usuarioId : number, tipo : TipoCodigo) : CodigoVerificacao
+    + registrarTentativa(id : number) : number
+    + removerDoUsuario(usuarioId : number, tipo : TipoCodigo) : void
   }
   interface MoradiaRepository {
     + criar(dados) : Moradia
@@ -115,11 +132,16 @@ package "Repositories (acesso a dados, Prisma)" {
     + atualizar(id : number, dados) : Moradia
   }
   interface CampusRepository {
-    + listar() : Campus[]
+    + listar() : CampusComCursos[]
+    + buscarCurso(id : number) : Curso
   }
 }
 
 AuthController --> AuthService
+CatalogoController --> CatalogoService
+CatalogoService --> CampusRepository
+AuthService --> CampusRepository
+AuthService --> LimitadorTentativas
 PerfilController --> PerfilService
 MoradiaController --> MoradiaService
 BuscaController --> BuscaService

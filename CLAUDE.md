@@ -53,7 +53,7 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
     formato na página); ter 15h: roteiro; ter 22h: teste manual + link do vídeo
 - [ ] Seed que carrega `backend/prisma/dados-demo.json` (cria anunciantes, moradias, vagas, distâncias)
 - Decisões confirmadas: tempo a pé = linha reta ÷ 80 m/min; valores em Float (reais)
-- [ ] US01 + US03
+- [x] US01 + US03 (AuthService + rotas /auth, GET /campi; 42 testes)
 - [ ] US05
 - [ ] US07 + US09
 - [ ] US08

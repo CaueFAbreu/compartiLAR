@@ -36,9 +36,9 @@ A tabela indica, para cada história de usuário, os métodos que a implementam 
 <!-- quadro: Rastreabilidade entre histórias de usuário e métodos -->
 | História | Métodos (Service) | Rotas da API | MVP |
 |---|---|---|---|
-| US01 Cadastrar conta de estudante | `AuthService.cadastrarEstudante`, `AuthService.confirmarEmail` | `POST /auth/estudantes`, `POST /auth/confirmar-email` | Sim |
+| US01 Cadastrar conta de estudante | `AuthService.cadastrarEstudante`, `AuthService.confirmarEmail`, `AuthService.reenviarCodigoConfirmacao`, `CatalogoService.listarCampi` | `POST /auth/estudantes`, `POST /auth/confirmar-email`, `POST /auth/reenviar-codigo`, `GET /campi` | Sim |
 | US02 Cadastrar conta de proprietário | `AuthService.cadastrarProprietario` | `POST /auth/proprietarios` | Não |
-| US03 Autenticar-se no sistema | `AuthService.login`, `AuthService.solicitarRedefinicaoSenha`, `AuthService.redefinirSenha`, `TokenService.verificar` | `POST /auth/login`, `POST /auth/redefinir-senha/solicitar`, `POST /auth/redefinir-senha` | Sim |
+| US03 Autenticar-se no sistema | `AuthService.login`, `AuthService.solicitarRedefinicaoSenha`, `AuthService.redefinirSenha`, `TokenService.verificar`, `LimitadorTentativas.verificar` | `POST /auth/login`, `POST /auth/redefinir-senha/solicitar`, `POST /auth/redefinir-senha`, `GET /auth/sessao` | Sim |
 | US04 Gerenciar perfil e perfil de convivência | `PerfilService.obterPerfil`, `PerfilService.atualizarPerfil`, `PerfilService.salvarPerfilConvivencia` | `GET /perfil`, `PUT /perfil`, `PUT /perfil/convivencia` | Não |
 | US05 Anunciar moradia com vagas | `MoradiaService.anunciar`, `CalculadoraDistancia.haversineMetros` | `POST /moradias` | Sim |
 | US06 Gerenciar minhas moradias e vagas | `MoradiaService.listarDoAnunciante`, `MoradiaService.editar`, `MoradiaService.alterarStatus`, `MoradiaService.atualizarVaga`, `MoradiaService.vincularMorador` | `GET /moradias/minhas`, `PUT /moradias/:id`, `PATCH /moradias/:id/status`, `PUT /vagas/:id`, `POST /moradias/:id/moradores` | Não |
@@ -53,5 +53,7 @@ A tabela indica, para cada história de usuário, os métodos que a implementam 
 | US15 Avaliar moradia | `AvaliacaoService.avaliar`, `AvaliacaoService.responder`, `AvaliacaoService.listarDaMoradia` | `POST /moradias/:id/avaliacoes`, `PATCH /avaliacoes/:id/resposta`, `GET /moradias/:id/avaliacoes` | Não |
 | US16 Denunciar anúncio | `DenunciaService.denunciar` | `POST /moradias/:id/denuncias` | Não |
 | US17 Moderar denúncias e verificar proprietários | `ModeracaoService.listarDenunciasPendentes`, `ModeracaoService.decidirDenuncia`, `ModeracaoService.listarProprietariosPendentes`, `ModeracaoService.verificarProprietario`, `ModeracaoService.suspenderUsuario` | `GET /moderacao/denuncias`, `PATCH /moderacao/denuncias/:id`, `GET /moderacao/proprietarios`, `PATCH /moderacao/proprietarios/:id` | Não |
+
+> **Encerrar a sessão (US03):** a sessão é um token JWT sem estado no servidor, válido por 8 horas. Sair do sistema descarta o token no cliente.
 
 > A coluna MVP será revisada ao final da implementação para refletir exatamente o que foi entregue.

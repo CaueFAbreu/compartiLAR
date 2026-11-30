@@ -38,3 +38,9 @@ export class ErroConflito extends ErroAplicacao {
     super(409, mensagem);
   }
 }
+
+export class ErroMuitasTentativas extends ErroAplicacao {
+  constructor(mensagem: string) {
+    super(429, mensagem);
+  }
+}

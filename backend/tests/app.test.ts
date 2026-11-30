@@ -1,8 +1,9 @@
 import request from 'supertest';
 import { criarApp } from '../src/app';
+import { dependenciasEmMemoria } from './fakes/memoria';
 
 describe('App', () => {
-  const app = criarApp();
+  const app = criarApp(dependenciasEmMemoria().deps);
 
   it('GET /saude responde ok', async () => {
     const res = await request(app).get('/saude');
