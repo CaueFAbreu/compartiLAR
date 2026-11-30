@@ -2,18 +2,22 @@ import type { PrismaClient } from '@prisma/client';
 import { AuthController } from './controllers/AuthController';
 import { BuscaController } from './controllers/BuscaController';
 import { CatalogoController } from './controllers/CatalogoController';
+import { InteresseController } from './controllers/InteresseController';
 import { MoradiaController } from './controllers/MoradiaController';
 import type { CampusRepository } from './repositories/CampusRepository';
 import type { CodigoRepository } from './repositories/CodigoRepository';
+import type { InteresseRepository } from './repositories/InteresseRepository';
 import type { MoradiaRepository } from './repositories/MoradiaRepository';
 import { PrismaCampusRepository } from './repositories/prisma/PrismaCampusRepository';
 import { PrismaCodigoRepository } from './repositories/prisma/PrismaCodigoRepository';
+import { PrismaInteresseRepository } from './repositories/prisma/PrismaInteresseRepository';
 import { PrismaMoradiaRepository } from './repositories/prisma/PrismaMoradiaRepository';
 import { PrismaUsuarioRepository } from './repositories/prisma/PrismaUsuarioRepository';
 import type { UsuarioRepository } from './repositories/UsuarioRepository';
 import { AuthService } from './services/AuthService';
 import { BuscaService } from './services/BuscaService';
 import { CatalogoService } from './services/CatalogoService';
+import { InteresseService } from './services/InteresseService';
 import { MoradiaService } from './services/MoradiaService';
 import { ConsoleEmailService, type EmailService } from './shared/EmailService';
 import { LimitadorTentativas } from './shared/LimitadorTentativas';
@@ -25,6 +29,7 @@ export interface Repositorios {
   codigos: CodigoRepository;
   campi: CampusRepository;
   moradias: MoradiaRepository;
+  interesses: InteresseRepository;
 }
 
 export interface Dependencias {
@@ -37,7 +42,7 @@ export interface Dependencias {
 
 /** Raiz de composição: liga repositórios, serviços e controllers. */
 export function montar(d: Dependencias) {
-  const { usuarios, codigos, campi, moradias } = d.repos;
+  const { usuarios, codigos, campi, moradias, interesses } = d.repos;
   const tokens = new TokenService(d.segredoJwt);
   const authService = new AuthService({
     usuarios,
@@ -56,6 +61,7 @@ export function montar(d: Dependencias) {
       catalogo: new CatalogoController(new CatalogoService(campi, moradias)),
       moradia: new MoradiaController(new MoradiaService(moradias, campi)),
       busca: new BuscaController(new BuscaService(moradias, campi)),
+      interesse: new InteresseController(new InteresseService(interesses, usuarios, d.email)),
     },
   };
 }
@@ -67,6 +73,7 @@ export function repositoriosPrisma(prisma: PrismaClient): Repositorios {
     codigos: new PrismaCodigoRepository(prisma),
     campi: new PrismaCampusRepository(prisma),
     moradias: new PrismaMoradiaRepository(prisma),
+    interesses: new PrismaInteresseRepository(prisma),
   };
 }
 

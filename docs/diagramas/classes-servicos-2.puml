@@ -121,6 +121,7 @@ ConfiancaController --> DenunciaService
 ModeracaoController --> ModeracaoService
 
 InteresseService --> InteresseRepository
+InteresseService --> UsuarioRepository
 InteresseService --> VisitaRepository
 InteresseService --> MoradiaRepository
 InteresseService --> EmailService

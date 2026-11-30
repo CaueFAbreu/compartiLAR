@@ -59,8 +59,11 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - [x] US01 + US03 (AuthService + rotas /auth, GET /campi; 42 testes)
 - [x] US05 + US07 + US09 + US08 (MoradiaService, BuscaService, rotas /moradias, GET /comodidades;
   89 testes no total)
-- [ ] US10
-- [ ] Frontend das telas acima
+- [x] US10 (InteresseService + rotas /vagas/:id/interesses, /interesses/meus, cancelar; 106 testes)
+- [x] Frontend (React 19 + Vite 6 + Tailwind 4 + react-leaflet 5 + React Router 7) em `frontend/`:
+  busca (lista e mapa, filtros na URL), detalhes + "Tenho interesse", cadastro, confirmação, login,
+  redefinição de senha, anunciar em 5 etapas (local por clique no mapa), meus interesses.
+  Teste E2E no navegador (playwright-core + Edge, script no scratchpad, fora do repo): 8 passos ok.
 - [ ] README atualizado (como rodar) e rastreabilidade final
 - [ ] Documento da Entrega 02 (PDF) com links do vídeo e do Git
 - [ ] Vídeo de demonstração (João?) e envio

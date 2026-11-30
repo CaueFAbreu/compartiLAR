@@ -1,5 +1,15 @@
 // Implementações em memória das interfaces de repositório e do e-mail, para testes sem banco.
-import type { CodigoVerificacao, Comodidade, Curso, Moradia, TipoCodigo, Usuario } from '@prisma/client';
+import type {
+  CodigoVerificacao,
+  Comodidade,
+  Curso,
+  Interesse,
+  Moradia,
+  StatusInteresse,
+  TipoCodigo,
+  Usuario,
+} from '@prisma/client';
+import type { ContextoVaga, InteresseDoEstudante, InteresseRepository } from '../../src/repositories/InteresseRepository';
 import type { Dependencias } from '../../src/container';
 import type { CampusComCursos, CampusRepository } from '../../src/repositories/CampusRepository';
 import type { CodigoRepository, NovoCodigo } from '../../src/repositories/CodigoRepository';
@@ -201,6 +211,84 @@ export class MoradiaRepositoryMemoria implements MoradiaRepository {
   }
 }
 
+export class InteresseRepositoryMemoria implements InteresseRepository {
+  readonly itens: Interesse[] = [];
+  /** Moradores confirmados por moradia (o fake não modela a tabela Morador). */
+  readonly moradores = new Map<number, number[]>();
+
+  constructor(
+    private readonly moradias: MoradiaRepositoryMemoria,
+    private readonly usuarios: UsuarioRepositoryMemoria,
+  ) {}
+
+  async buscarContextoVaga(vagaId: number): Promise<ContextoVaga | null> {
+    const m = this.moradias.itens.find((i) => i.vagasGuardadas.some((v) => v.id === vagaId));
+    if (!m) return null;
+    const vaga = m.vagasGuardadas.find((v) => v.id === vagaId)!;
+    const a = this.usuarios.itens.find((u) => u.id === m.anuncianteId)!;
+    return {
+      vagaId,
+      vagaStatus: vaga.status,
+      moradia: {
+        id: m.id,
+        titulo: m.titulo,
+        status: m.status,
+        ocultaModeracao: m.ocultaModeracao,
+        anunciante: { id: a.id, nome: a.nome, email: a.email },
+        moradorIds: this.moradores.get(m.id) ?? [],
+      },
+    };
+  }
+
+  async buscarAtivo(estudanteId: number, vagaId: number) {
+    const i = this.itens.find(
+      (x) => x.estudanteId === estudanteId && x.vagaId === vagaId && ['PENDENTE', 'ACEITO'].includes(x.status),
+    );
+    return i ? { ...i } : null;
+  }
+
+  async criar(dados: { estudanteId: number; vagaId: number; mensagem: string }): Promise<Interesse> {
+    const i: Interesse = {
+      id: this.itens.length + 1,
+      status: 'PENDENTE',
+      criadoEm: new Date(Date.UTC(2026, 11, 1, 0, this.itens.length)),
+      respondidoEm: null,
+      ...dados,
+    };
+    this.itens.push(i);
+    return { ...i };
+  }
+
+  async listarDoEstudante(estudanteId: number): Promise<InteresseDoEstudante[]> {
+    return this.itens
+      .filter((i) => i.estudanteId === estudanteId)
+      .sort((a, b) => b.criadoEm.getTime() - a.criadoEm.getTime())
+      .map((i) => {
+        const m = this.moradias.itens.find((x) => x.vagasGuardadas.some((v) => v.id === i.vagaId))!;
+        return {
+          id: i.id,
+          status: i.status,
+          mensagem: i.mensagem,
+          criadoEm: i.criadoEm,
+          respondidoEm: i.respondidoEm,
+          vaga: m.vagasGuardadas.find((v) => v.id === i.vagaId)!,
+          moradia: { id: m.id, titulo: m.titulo, bairro: m.bairro, fotoCapa: m.fotos[0]?.url ?? null },
+        };
+      });
+  }
+
+  async buscarPorId(id: number) {
+    const i = this.itens.find((x) => x.id === id);
+    return i ? { ...i } : null;
+  }
+
+  async atualizarStatus(id: number, status: StatusInteresse): Promise<Interesse> {
+    const i = this.itens.find((x) => x.id === id)!;
+    i.status = status;
+    return { ...i };
+  }
+}
+
 /** Guarda as mensagens "enviadas" para o teste ler o código. */
 export class EmailServiceFake implements EmailService {
   readonly codigos: { email: string; codigo: string; tipo: TipoCodigo }[] = [];
@@ -234,11 +322,13 @@ export class Relogio {
 export function dependenciasEmMemoria() {
   const usuarios = new UsuarioRepositoryMemoria();
   const campi = new CampusRepositoryMemoria();
+  const moradias = new MoradiaRepositoryMemoria(campi, usuarios);
   const repos = {
     usuarios,
     codigos: new CodigoRepositoryMemoria(),
     campi,
-    moradias: new MoradiaRepositoryMemoria(campi, usuarios),
+    moradias,
+    interesses: new InteresseRepositoryMemoria(moradias, usuarios),
   };
   const email = new EmailServiceFake();
   const relogio = new Relogio();
