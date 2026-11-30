@@ -26,9 +26,14 @@ describe('CalculadoraDistancia.haversineMetros', () => {
   });
 });
 
-describe('CalculadoraDistancia.tempoAPeMinutos', () => {
-  it('arredonda para cima', () => {
-    expect(CalculadoraDistancia.tempoAPeMinutos(81)).toBe(2);
+describe('CalculadoraDistancia.tempoAPeMinutos (RN02)', () => {
+  it('segue o exemplo da RN02: 1.200 m → 15 min', () => {
+    expect(CalculadoraDistancia.tempoAPeMinutos(1200)).toBe(15);
+  });
+
+  it('arredonda para o minuto mais próximo', () => {
+    expect(CalculadoraDistancia.tempoAPeMinutos(119)).toBe(1);
+    expect(CalculadoraDistancia.tempoAPeMinutos(120)).toBe(2);
   });
 
   it('retorna 0 para distância 0', () => {
@@ -37,5 +42,22 @@ describe('CalculadoraDistancia.tempoAPeMinutos', () => {
 
   it('rejeita distância negativa', () => {
     expect(() => CalculadoraDistancia.tempoAPeMinutos(-1)).toThrow(RangeError);
+  });
+});
+
+describe('CalculadoraDistancia.aproximar (US08)', () => {
+  it.each([1, 2, 3, 42, 1000])('desloca entre 80 e 250 m (semente %i)', (semente) => {
+    const aprox = CalculadoraDistancia.aproximar(santaMonica, semente);
+    const d = CalculadoraDistancia.haversineMetros(santaMonica, aprox);
+    expect(d).toBeGreaterThanOrEqual(79);
+    expect(d).toBeLessThanOrEqual(251);
+  });
+
+  it('é determinística: a mesma moradia cai sempre no mesmo ponto', () => {
+    expect(CalculadoraDistancia.aproximar(santaMonica, 7)).toEqual(CalculadoraDistancia.aproximar(santaMonica, 7));
+  });
+
+  it('moradias diferentes recebem deslocamentos diferentes', () => {
+    expect(CalculadoraDistancia.aproximar(santaMonica, 7)).not.toEqual(CalculadoraDistancia.aproximar(santaMonica, 8));
   });
 });

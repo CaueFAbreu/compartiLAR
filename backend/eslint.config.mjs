@@ -8,7 +8,8 @@ export default tseslint.config(
   {
     rules: {
       // Parâmetros prefixados com "_" são intencionalmente não usados (ex.: next do Express).
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // ignoreRestSiblings: permite omitir campos com { a, ...resto } sem usar "a".
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', ignoreRestSiblings: true }],
     },
   },
 );

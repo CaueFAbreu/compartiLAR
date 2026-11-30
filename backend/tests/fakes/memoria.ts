@@ -1,8 +1,15 @@
 // Implementações em memória das interfaces de repositório e do e-mail, para testes sem banco.
-import type { CodigoVerificacao, Curso, TipoCodigo, Usuario } from '@prisma/client';
+import type { CodigoVerificacao, Comodidade, Curso, Moradia, TipoCodigo, Usuario } from '@prisma/client';
 import type { Dependencias } from '../../src/container';
 import type { CampusComCursos, CampusRepository } from '../../src/repositories/CampusRepository';
 import type { CodigoRepository, NovoCodigo } from '../../src/repositories/CodigoRepository';
+import type {
+  MoradiaDetalhada,
+  MoradiaParaBusca,
+  MoradiaRepository,
+  NovaMoradiaCompleta,
+  VagaInfo,
+} from '../../src/repositories/MoradiaRepository';
 import type { AtualizacaoUsuario, NovoUsuario, UsuarioRepository } from '../../src/repositories/UsuarioRepository';
 import type { EmailService } from '../../src/shared/EmailService';
 import { SenhaHasher } from '../../src/shared/SenhaHasher';
@@ -80,6 +87,13 @@ export class CampusRepositoryMemoria implements CampusRepository {
       longitude: -48.2583,
       cursos: [{ id: 1, nome: 'Ciência da Computação', campusId: 1 }],
     },
+    {
+      id: 2,
+      nome: 'Umuarama',
+      latitude: -18.8843,
+      longitude: -48.2589,
+      cursos: [{ id: 2, nome: 'Medicina', campusId: 2 }],
+    },
   ];
 
   async listar() {
@@ -88,6 +102,102 @@ export class CampusRepositoryMemoria implements CampusRepository {
 
   async buscarCurso(id: number): Promise<Curso | null> {
     return this.campi.flatMap((c) => c.cursos).find((c) => c.id === id) ?? null;
+  }
+}
+
+type MoradiaGuardada = NovaMoradiaCompleta & {
+  id: number;
+  criadoEm: Date;
+  ocultaModeracao: boolean;
+  vagasGuardadas: VagaInfo[];
+  avaliacoes: MoradiaDetalhada['avaliacoes'];
+};
+
+export class MoradiaRepositoryMemoria implements MoradiaRepository {
+  readonly itens: MoradiaGuardada[] = [];
+  readonly comodidades: Comodidade[] = [
+    { id: 1, nome: 'Internet' },
+    { id: 2, nome: 'Garagem' },
+    { id: 3, nome: 'Lavanderia' },
+  ];
+  private proximaVaga = 1;
+
+  constructor(
+    private readonly campi: CampusRepositoryMemoria,
+    private readonly usuarios: UsuarioRepositoryMemoria,
+  ) {}
+
+  async criar(dados: NovaMoradiaCompleta): Promise<Moradia> {
+    const id = this.itens.length + 1;
+    const guardada: MoradiaGuardada = {
+      ...dados,
+      id,
+      // Datas crescentes para a ordenação "mais recentes" ser determinística.
+      criadoEm: new Date(Date.UTC(2026, 10, 1, 0, id)),
+      ocultaModeracao: false,
+      vagasGuardadas: dados.vagas.map((v) => ({ ...v, id: this.proximaVaga++, status: 'DISPONIVEL' })),
+      avaliacoes: [],
+    };
+    this.itens.push(guardada);
+    const { vagas: _v, fotos: _f, comodidadeIds: _c, distancias: _d, vagasGuardadas: _vg, avaliacoes: _a, ...moradia } =
+      guardada;
+    return moradia;
+  }
+
+  async listarVisiveis(): Promise<MoradiaParaBusca[]> {
+    return this.itens
+      .filter((m) => m.status === 'ATIVA' && !m.ocultaModeracao && m.vagasGuardadas.some((v) => v.status === 'DISPONIVEL'))
+      .map((m) => ({
+        ...this.base(m),
+        fotoCapa: m.fotos[0]?.url ?? null,
+        vagas: m.vagasGuardadas.filter((v) => v.status === 'DISPONIVEL'),
+      }));
+  }
+
+  async buscarDetalhe(id: number): Promise<MoradiaDetalhada | null> {
+    const m = this.itens.find((i) => i.id === id);
+    if (!m) return null;
+    const anunciante = this.usuarios.itens.find((u) => u.id === m.anuncianteId)!;
+    return {
+      ...this.base(m),
+      descricao: m.descricao,
+      status: m.status,
+      ocultaModeracao: m.ocultaModeracao,
+      aceitaPet: m.aceitaPet,
+      permiteFumar: m.permiteFumar,
+      permiteVisitas: m.permiteVisitas,
+      numMoradores: m.numMoradores,
+      divisaoDespesas: m.divisaoDespesas,
+      mobiliaInclusa: m.mobiliaInclusa,
+      fotos: m.fotos.map(({ url, comodo }) => ({ url, comodo })),
+      vagas: m.vagasGuardadas,
+      anunciante: { id: anunciante.id, nome: anunciante.nome, papel: anunciante.papel, verificado: false },
+      moradores: [],
+      avaliacoes: m.avaliacoes,
+    };
+  }
+
+  async listarComodidades() {
+    return this.comodidades;
+  }
+
+  private base(m: MoradiaGuardada) {
+    return {
+      id: m.id,
+      titulo: m.titulo,
+      tipo: m.tipo,
+      modalidade: m.modalidade,
+      bairro: m.bairro,
+      publico: m.publico,
+      latitude: m.latitude,
+      longitude: m.longitude,
+      criadoEm: m.criadoEm,
+      comodidades: m.comodidadeIds.map((cid) => this.comodidades.find((c) => c.id === cid)!.nome),
+      distancias: m.distancias.map((d) => ({
+        ...d,
+        campusNome: this.campi.campi.find((c) => c.id === d.campusId)!.nome,
+      })),
+    };
   }
 }
 
@@ -122,10 +232,13 @@ export class Relogio {
 
 /** Dependências completas em memória (bcrypt com custo baixo para os testes ficarem rápidos). */
 export function dependenciasEmMemoria() {
+  const usuarios = new UsuarioRepositoryMemoria();
+  const campi = new CampusRepositoryMemoria();
   const repos = {
-    usuarios: new UsuarioRepositoryMemoria(),
+    usuarios,
     codigos: new CodigoRepositoryMemoria(),
-    campi: new CampusRepositoryMemoria(),
+    campi,
+    moradias: new MoradiaRepositoryMemoria(campi, usuarios),
   };
   const email = new EmailServiceFake();
   const relogio = new Relogio();

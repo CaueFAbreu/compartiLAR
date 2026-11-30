@@ -1,0 +1,81 @@
+[
+  {
+    "anunciante": { "nome": "Lucas Ferreira", "email": "lucas.demo@ufu.br", "telefone": "(34) 90000-0001" },
+    "tipo": "REPUBLICA",
+    "modalidade": "VAGAS",
+    "titulo": "Rep. Os Calouros, 5 min a pé do Santa Mônica",
+    "descricao": "Casa com 5 quartos, quintal e churrasqueira. Ambiente tranquilo durante a semana, rolê às sextas. Faxineira a cada 15 dias.",
+    "endereco": { "logradouro": "Rua Ituiutaba", "numero": "150", "bairro": "Santa Mônica", "cep": "38408-180", "complemento": null },
+    "latitude": -18.9201,
+    "longitude": -48.2551,
+    "publico": "MISTO",
+    "aceitaPet": true,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 4,
+    "divisaoDespesas": "Contas divididas igualmente entre os moradores",
+    "mobiliaInclusa": "Cama, guarda-roupa e escrivaninha em cada quarto",
+    "comodidades": ["Internet", "Lavanderia", "Quintal"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80", "comodo": "Cozinha" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 650, "valorContas": 120, "valorCondominio": null, "disponivelEm": "2027-01-15" },
+      { "tipoQuarto": "COMPARTILHADO", "valorAluguel": 450, "valorContas": 120, "valorCondominio": null, "disponivelEm": "2027-02-01" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Mariana Costa", "email": "mariana.demo@ufu.br", "telefone": "(34) 90000-0002" },
+    "tipo": "APARTAMENTO",
+    "modalidade": "VAGAS",
+    "titulo": "Apê feminino perto do Umuarama, quarto individual",
+    "descricao": "Apartamento de 3 quartos a duas quadras do campus Umuarama. Moramos em duas estudantes de Medicina, ambiente silencioso para estudar.",
+    "endereco": { "logradouro": "Rua Ceará", "numero": "820", "bairro": "Umuarama", "cep": "38402-018", "complemento": "Apto 302" },
+    "latitude": -18.886,
+    "longitude": -48.26,
+    "publico": "FEMININO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 2,
+    "divisaoDespesas": "Contas divididas por três, condomínio incluso no aluguel",
+    "mobiliaInclusa": "Cama box e guarda-roupa",
+    "comodidades": ["Internet", "Garagem", "Área de estudo"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80", "comodo": "Sala" },
+      { "url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&q=80", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 800, "valorContas": 150, "valorCondominio": null, "disponivelEm": "2026-12-20" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Lucas Ferreira", "email": "lucas.demo@ufu.br", "telefone": "(34) 90000-0001" },
+    "tipo": "KITNET",
+    "modalidade": "IMOVEL_INTEIRO",
+    "titulo": "Kitnet mobiliada no Segismundo Pereira",
+    "descricao": "Kitnet com cozinha americana e banheiro privativo, a 15 minutos a pé do Santa Mônica. Ideal para quem quer morar sozinho.",
+    "endereco": { "logradouro": "Rua dos Pinheiros", "numero": "45", "bairro": "Segismundo Pereira", "cep": "38408-264", "complemento": "Kitnet 4" },
+    "latitude": -18.926,
+    "longitude": -48.247,
+    "publico": "MISTO",
+    "aceitaPet": true,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 0,
+    "divisaoDespesas": null,
+    "mobiliaInclusa": "Cama, frigobar, fogão e mesa",
+    "comodidades": ["Internet", "Mobiliada", "Ar-condicionado"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80", "comodo": "Ambiente" },
+      { "url": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80", "comodo": "Cozinha" },
+      { "url": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80", "comodo": "Quarto" }
+    ],
+    "vagas": [
+      { "tipoQuarto": null, "valorAluguel": 950, "valorContas": 100, "valorCondominio": 60, "disponivelEm": "2027-01-05" }
+    ]
+  }
+]

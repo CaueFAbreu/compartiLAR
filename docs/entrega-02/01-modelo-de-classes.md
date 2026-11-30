@@ -40,10 +40,10 @@ A tabela indica, para cada história de usuário, os métodos que a implementam 
 | US02 Cadastrar conta de proprietário | `AuthService.cadastrarProprietario` | `POST /auth/proprietarios` | Não |
 | US03 Autenticar-se no sistema | `AuthService.login`, `AuthService.solicitarRedefinicaoSenha`, `AuthService.redefinirSenha`, `TokenService.verificar`, `LimitadorTentativas.verificar` | `POST /auth/login`, `POST /auth/redefinir-senha/solicitar`, `POST /auth/redefinir-senha`, `GET /auth/sessao` | Sim |
 | US04 Gerenciar perfil e perfil de convivência | `PerfilService.obterPerfil`, `PerfilService.atualizarPerfil`, `PerfilService.salvarPerfilConvivencia` | `GET /perfil`, `PUT /perfil`, `PUT /perfil/convivencia` | Não |
-| US05 Anunciar moradia com vagas | `MoradiaService.anunciar`, `CalculadoraDistancia.haversineMetros` | `POST /moradias` | Sim |
+| US05 Anunciar moradia com vagas | `MoradiaService.anunciar`, `CalculadoraDistancia.haversineMetros`, `CatalogoService.listarComodidades` | `POST /moradias`, `GET /comodidades` | Sim |
 | US06 Gerenciar minhas moradias e vagas | `MoradiaService.listarDoAnunciante`, `MoradiaService.editar`, `MoradiaService.alterarStatus`, `MoradiaService.atualizarVaga`, `MoradiaService.vincularMorador` | `GET /moradias/minhas`, `PUT /moradias/:id`, `PATCH /moradias/:id/status`, `PUT /vagas/:id`, `POST /moradias/:id/moradores` | Não |
 | US07 Buscar e filtrar moradias | `BuscaService.buscar` | `GET /moradias` | Sim |
-| US08 Ver moradias no mapa | `BuscaService.listarParaMapa`, `CalculadoraDistancia.tempoAPeMinutos` | `GET /moradias/mapa` | Sim |
+| US08 Ver moradias no mapa | `BuscaService.listarParaMapa`, `CalculadoraDistancia.aproximar`, `CalculadoraDistancia.tempoAPeMinutos` | `GET /moradias/mapa` | Sim |
 | US09 Visualizar detalhes da moradia | `BuscaService.detalhar` | `GET /moradias/:id` | Sim |
 | US10 Demonstrar interesse em uma vaga | `InteresseService.registrarInteresse`, `InteresseService.listarMeusInteresses`, `InteresseService.cancelarInteresse` | `POST /vagas/:id/interesses`, `GET /interesses/meus`, `PATCH /interesses/:id/cancelar` | Sim |
 | US11 Responder interesses e agendar visitas | `InteresseService.listarInteressados`, `InteresseService.responderInteresse`, `InteresseService.agendarVisita`, `InteresseService.atualizarVisita` | `GET /moradias/:id/interesses`, `PATCH /interesses/:id/resposta`, `POST /interesses/:id/visitas`, `PATCH /visitas/:id` | Não |
@@ -53,6 +53,8 @@ A tabela indica, para cada história de usuário, os métodos que a implementam 
 | US15 Avaliar moradia | `AvaliacaoService.avaliar`, `AvaliacaoService.responder`, `AvaliacaoService.listarDaMoradia` | `POST /moradias/:id/avaliacoes`, `PATCH /avaliacoes/:id/resposta`, `GET /moradias/:id/avaliacoes` | Não |
 | US16 Denunciar anúncio | `DenunciaService.denunciar` | `POST /moradias/:id/denuncias` | Não |
 | US17 Moderar denúncias e verificar proprietários | `ModeracaoService.listarDenunciasPendentes`, `ModeracaoService.decidirDenuncia`, `ModeracaoService.listarProprietariosPendentes`, `ModeracaoService.verificarProprietario`, `ModeracaoService.suspenderUsuario` | `GET /moderacao/denuncias`, `PATCH /moderacao/denuncias/:id`, `GET /moderacao/proprietarios`, `PATCH /moderacao/proprietarios/:id` | Não |
+
+> **Regras de negócio:** a RN01 (valor exibido) está em `BuscaService.filtrar` e na função `valorTotal`; a RN02 (distância e tempo a pé) em `CalculadoraDistancia`. No MVP, a distância é calculada em linha reta (fórmula de haversine) a partir do ponto marcado no mapa, em vez da rota a pé de um serviço de mapas externo; o tempo a pé segue a RN02 (80 m/min).
 
 > **Encerrar a sessão (US03):** a sessão é um token JWT sem estado no servidor, válido por 8 horas. Sair do sistema descarta o token no cliente.
 

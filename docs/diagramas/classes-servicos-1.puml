@@ -25,6 +25,7 @@ package "Controllers (HTTP)" {
   }
   class CatalogoController {
     + campi(req, res)
+    + comodidades(req, res)
   }
   class PerfilController {
     + obter(req, res)
@@ -63,6 +64,7 @@ package "Services (regras de negócio)" {
   }
   class CatalogoService {
     + listarCampi() : CampusComCursos[]
+    + listarComodidades() : Comodidade[]
   }
   class PerfilService {
     + obterPerfil(usuarioId : number) : PerfilDTO
@@ -70,18 +72,23 @@ package "Services (regras de negócio)" {
     + salvarPerfilConvivencia(usuarioId : number, dados : PerfilConvivenciaDTO) : PerfilConvivencia
   }
   class MoradiaService {
-    + anunciar(anuncianteId : number, dados : NovaMoradiaDTO) : Moradia
+    + anunciar(anunciante : Anunciante, dados : NovaMoradiaDTO) : Moradia
     + listarDoAnunciante(anuncianteId : number) : Moradia[]
     + editar(anuncianteId : number, moradiaId : number, dados : EditarMoradiaDTO) : Moradia
     + alterarStatus(anuncianteId : number, moradiaId : number, status : StatusMoradia) : Moradia
     + atualizarVaga(anuncianteId : number, vagaId : number, dados : VagaDTO) : Vaga
     + vincularMorador(anuncianteId : number, moradiaId : number, estudanteId : number) : Morador
     - garantirDono(anuncianteId : number, moradiaId : number) : Moradia
+    - validarVagas(dados : NovaMoradiaDTO) : void
+    - resolverComodidades(nomes : string[]) : number[]
   }
   class BuscaService {
     + buscar(filtros : FiltrosBuscaDTO) : Pagina<ResumoMoradiaDTO>
     + listarParaMapa(filtros : FiltrosBuscaDTO) : PontoMapaDTO[]
-    + detalhar(moradiaId : number) : DetalheMoradiaDTO
+    + detalhar(moradiaId : number, usuarioId? : number) : DetalheMoradiaDTO
+    - filtrar(filtros : FiltrosBuscaDTO) : Candidata[]
+    - ordenar(candidatas : Candidata[], ordenacao) : void
+    - paraResumo(candidata : Candidata) : ResumoMoradiaDTO
   }
 }
 
@@ -89,6 +96,7 @@ package "Componentes de apoio" {
   class CalculadoraDistancia {
     + {static} haversineMetros(a : Coordenada, b : Coordenada) : number
     + {static} tempoAPeMinutos(metros : number) : number
+    + {static} aproximar(c : Coordenada, semente : number) : Coordenada
   }
   class TokenService {
     + gerar(usuario : Usuario) : string
@@ -124,11 +132,12 @@ package "Repositories (acesso a dados, Prisma)" {
     + removerDoUsuario(usuarioId : number, tipo : TipoCodigo) : void
   }
   interface MoradiaRepository {
-    + criar(dados) : Moradia
+    + criar(dados : NovaMoradiaCompleta) : Moradia
+    + listarVisiveis() : MoradiaParaBusca[]
+    + buscarDetalhe(id : number) : MoradiaDetalhada
+    + listarComodidades() : Comodidade[]
     + buscarPorId(id : number) : Moradia
-    + buscarDetalhe(id : number) : Moradia
     + listarPorAnunciante(anuncianteId : number) : Moradia[]
-    + pesquisar(filtros : FiltrosBuscaDTO) : Pagina<Moradia>
     + atualizar(id : number, dados) : Moradia
   }
   interface CampusRepository {
@@ -157,5 +166,7 @@ MoradiaService --> MoradiaRepository
 MoradiaService --> CampusRepository
 MoradiaService ..> CalculadoraDistancia
 BuscaService --> MoradiaRepository
+BuscaService --> CampusRepository
+CatalogoService --> MoradiaRepository
 BuscaService ..> CalculadoraDistancia
 @enduml

@@ -51,12 +51,14 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - [x] Parte do João definida (opção C), página: https://claude.ai/artifact/8t9S8vXN6fvWQaHQcH9YCG
   - seg 30/11 22h: coordenadas dos campi; ter 01/12 12h: `dados-demo.json` (12 moradias,
     formato na página); ter 15h: roteiro; ter 22h: teste manual + link do vídeo
-- [ ] Seed que carrega `backend/prisma/dados-demo.json` (cria anunciantes, moradias, vagas, distâncias)
-- Decisões confirmadas: tempo a pé = linha reta ÷ 80 m/min; valores em Float (reais)
+- [x] Seed que carrega `backend/prisma/dados-demo.json` (ou `dados-demo.exemplo.json` se não
+  existir); validar sem banco: `npm run demo:validar`; contas de demo com senha `demo1234`
+- Decisões confirmadas: tempo a pé = linha reta ÷ 80 m/min, arredondado ao minuto (RN02);
+  valores em Float (reais)
+- Prisma bloqueia `migrate reset` vindo do Claude (proteção); usar `npx prisma db seed` (idempotente)
 - [x] US01 + US03 (AuthService + rotas /auth, GET /campi; 42 testes)
-- [ ] US05
-- [ ] US07 + US09
-- [ ] US08
+- [x] US05 + US07 + US09 + US08 (MoradiaService, BuscaService, rotas /moradias, GET /comodidades;
+  89 testes no total)
 - [ ] US10
 - [ ] Frontend das telas acima
 - [ ] README atualizado (como rodar) e rastreabilidade final

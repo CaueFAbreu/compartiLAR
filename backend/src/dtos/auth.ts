@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import './zodPtBr';
 
 const email = z.string({ required_error: 'Informe o e-mail.' }).trim().email('E-mail inválido.');
 const senha = z.string({ required_error: 'Informe a senha.' });

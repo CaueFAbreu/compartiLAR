@@ -7,4 +7,8 @@ export class CatalogoController {
   campi = async (_req: Request, res: Response) => {
     res.json(await this.catalogo.listarCampi());
   };
+
+  comodidades = async (_req: Request, res: Response) => {
+    res.json(await this.catalogo.listarComodidades());
+  };
 }
