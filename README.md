@@ -18,6 +18,114 @@ Projeto desenvolvido para a disciplina de Engenharia de Software (FACOM/UFU), co
 | Cauê Fernando Faria Abreu | Product Owner, Scrum Master e desenvolvedor (backend e arquitetura) |
 | João Pedro de Moraes e Menezes | Desenvolvedor (frontend, protótipo e qualidade) |
 
+## O MVP (Entrega 02)
+
+O MVP cobre o caminho principal do estudante: criar a conta com o e-mail da UFU, anunciar uma vaga, encontrar moradias perto do campus (em lista ou no mapa), ver os detalhes e demonstrar interesse.
+
+| História | O que faz no MVP |
+|---|---|
+| US01 Cadastrar conta de estudante | Só aceita e-mail `@ufu.br`, exige senha com letras e números e confirma o e-mail por um código de 6 dígitos (válido por 30 min, até 5 tentativas). |
+| US03 Autenticar-se | Login com sessão JWT, bloqueio por 15 min após 5 senhas erradas, redefinição de senha por código e saída do sistema. |
+| US05 Anunciar moradia com vagas | Formulário em 5 etapas; o local é marcado no mapa e o sistema calcula a distância até os 4 campi de Uberlândia. |
+| US07 Buscar e filtrar moradias | Filtros combinados (tipo, oferta, valor total, campus, distância, público, tipo de quarto, comodidades), 3 ordenações e paginação. |
+| US08 Ver moradias no mapa | Mapa (OpenStreetMap) com os campi e a região aproximada de cada moradia (círculo de ~300 m, nunca o endereço exato). |
+| US09 Visualizar detalhes | Fotos, vagas com valor total, distâncias, regras, moradores, anunciante e avaliações; o endereço exato fica oculto. |
+| US10 Demonstrar interesse | Mensagem ao anunciante (com aviso por e-mail) e a tela "Meus interesses", com status e cancelamento. |
+
+As demais histórias (US02, US04, US06 e US11 a US17) estão modeladas no diagrama de classes e ficam para as próximas versões.
+
+### Simplificações do MVP
+
+| Previsto | No MVP | Por quê |
+|---|---|---|
+| PostgreSQL com Docker | SQLite (arquivo local) | Roda com `npm install`, sem instalar banco. Trocar para PostgreSQL é mudar o `provider` no `schema.prisma`. |
+| Envio real de e-mail | E-mail simulado: a mensagem aparece no terminal da API | Sem conta em provedor de e-mail. Trocar é implementar a interface `EmailService`. |
+| Upload de fotos para a nuvem | Fotos por link de imagem | Sem serviço de armazenamento. |
+| Rota a pé de um serviço de mapas (RN02) | Distância em linha reta (fórmula de haversine) a 80 m/min | Sem chave de API externa. |
+| Deploy em nuvem | Execução local | Prazo da entrega. |
+
+## Como rodar
+
+### Pré-requisitos
+
+- [Node.js 22 LTS](https://nodejs.org) (confira com `node -v`)
+- [Git](https://git-scm.com)
+
+Os comandos abaixo estão um por linha e funcionam no PowerShell, no Prompt de Comando e no terminal do Linux ou macOS.
+
+### 1. Baixar o projeto
+
+```
+git clone https://github.com/CaueFAbreu/compartiLAR.git
+cd compartiLAR
+```
+
+### 2. Backend (API), no primeiro terminal
+
+```
+cd backend
+npm install
+npm run setup
+npm run dev
+```
+
+O `npm run setup` cria o arquivo `.env`, o banco de dados (`prisma/dev.db`) e carrega os campi, os cursos e as moradias de demonstração. A API fica em http://localhost:3333 (teste em http://localhost:3333/saude).
+
+**Deixe este terminal aberto:** é nele que aparecem os códigos de confirmação de e-mail, numa linha como esta:
+
+```
+[e-mail simulado] Para: seunome@ufu.br | Confirme seu e-mail | Código: 482913
+```
+
+### 3. Frontend (site), num segundo terminal
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Abra http://localhost:5173 no navegador.
+
+### Contas de demonstração
+
+| E-mail | Senha | O que tem |
+|---|---|---|
+| `lucas.demo@ufu.br` | `demo1234` | Anunciante de uma república e de uma kitnet |
+| `mariana.demo@ufu.br` | `demo1234` | Anunciante de um apartamento |
+
+Para criar uma conta nova, use qualquer e-mail terminado em `@ufu.br` e pegue o código no terminal da API.
+
+### Comandos úteis
+
+| Onde | Comando | O que faz |
+|---|---|---|
+| `backend` | `npm test` | Roda os testes automatizados (unitários e de rotas) |
+| `backend` | `npm run lint` | Verifica o estilo e erros comuns do código |
+| `backend` | `npm run db:reset` | Apaga o banco e recria com os dados de demonstração |
+| `backend` | `npm run demo:validar` | Confere o arquivo de moradias de demonstração sem mexer no banco |
+| `frontend` | `npm run build` | Verifica os tipos e gera a versão de produção |
+
+Para trocar as moradias de demonstração, crie `backend/prisma/dados-demo.json` no mesmo formato de [dados-demo.exemplo.json](backend/prisma/dados-demo.exemplo.json) e rode `npm run db:reset`.
+
+## Arquitetura
+
+```
+frontend/  React + TypeScript + Vite + Tailwind CSS + Leaflet
+  src/paginas/       uma página por tela do protótipo (busca, mapa, detalhes, anunciar...)
+  src/componentes/   layout, filtros, cards, mapa e componentes de formulário
+
+backend/   Node.js + TypeScript + Express + Prisma
+  src/controllers/   recebem a requisição HTTP e validam o formato (Zod)
+  src/services/      regras de negócio de cada história de usuário
+  src/repositories/  interfaces de acesso a dados e implementação com Prisma
+  src/shared/        distância (haversine), token JWT, hash de senha, e-mail
+  prisma/            schema do banco (derivado do modelo ER), migrations e seed
+  tests/             testes unitários (repositórios em memória) e de rotas (Supertest)
+```
+
+Os services dependem de **interfaces** de repositório, não do Prisma. Por isso as regras de negócio são testadas sem banco de dados, com repositórios em memória e um relógio controlável (para testar, por exemplo, a expiração do código em 30 minutos).
+
 ## Documentação
 
 ### Entrega 01: requisitos e planejamento
@@ -31,17 +139,23 @@ Projeto desenvolvido para a disciplina de Engenharia de Software (FACOM/UFU), co
 | 5 | Modelo conceitual (diagrama ER) | [05-modelo-conceitual.md](docs/entrega-01/05-modelo-conceitual.md) |
 | 6 | Protótipo de baixa fidelidade e validação com usuários | [06-prototipo.md](docs/entrega-01/06-prototipo.md) |
 
+### Entrega 02: projeto e MVP
+
+| # | Artefato | Arquivo |
+|---|---|---|
+| 1 | Modelo de classes de projeto e rastreabilidade (história → métodos → rotas) | [01-modelo-de-classes.md](docs/entrega-02/01-modelo-de-classes.md) |
+| 2 | Produto mínimo viável | Este repositório ([backend/](backend/) e [frontend/](frontend/)) |
+
 Os diagramas são versionados como código em [docs/diagramas/](docs/diagramas/) (PlantUML).
 
-## Stack planejada (MVP, Entrega 02)
+## Stack
 
 | Camada | Tecnologias |
 |---|---|
-| Frontend | React, TypeScript, Vite, Tailwind CSS, Leaflet (mapas com OpenStreetMap) |
-| Backend | Node.js, TypeScript, Express, arquitetura em camadas (Controllers, Services, Repositories, DTOs) |
-| Dados | PostgreSQL com Prisma ORM; armazenamento de fotos em nuvem |
-| Qualidade | Jest, ESLint, GitHub Actions (CI) |
-| Infraestrutura | Docker Compose (desenvolvimento) e deploy em nuvem |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router, Leaflet (mapas com OpenStreetMap) |
+| Backend | Node.js 22, TypeScript, Express 5, Zod, JWT, bcrypt, arquitetura em camadas |
+| Dados | Prisma ORM com SQLite no MVP (PostgreSQL previsto) |
+| Qualidade | Jest, Supertest, ESLint |
 
 ## Gestão do projeto
 

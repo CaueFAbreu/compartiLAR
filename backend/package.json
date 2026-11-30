@@ -12,7 +12,8 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
-    "demo:validar": "tsx prisma/validar-demo.ts"
+    "demo:validar": "tsx prisma/validar-demo.ts",
+    "setup": "node -e \"require('fs').existsSync('.env')||require('fs').copyFileSync('.env.example','.env')\" && prisma generate && prisma migrate deploy && prisma db seed"
   },
   "license": "MIT",
   "dependencies": {

@@ -64,8 +64,15 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
   busca (lista e mapa, filtros na URL), detalhes + "Tenho interesse", cadastro, confirmação, login,
   redefinição de senha, anunciar em 5 etapas (local por clique no mapa), meus interesses.
   Teste E2E no navegador (playwright-core + Edge, script no scratchpad, fora do repo): 8 passos ok.
-- [ ] README atualizado (como rodar) e rastreabilidade final
-- [ ] Documento da Entrega 02 (PDF) com links do vídeo e do Git
+- [x] README atualizado ("Como rodar" testado num clone novo: npm install, npm run setup, npm run dev)
+- [x] Rastreabilidade final (coluna MVP + testes por história) e diagramas 2/3 e 3/3 em layout
+  Smetana da esquerda para a direita (cabem em página deitada); SVGs gerados ao lado dos PNGs
+- Seção 2 do documento: `docs/entrega-02/02-produto-final.md`; capturas reais em `docs/entrega-02/telas/`
+  (tiradas com a API apontando para uma CÓPIA do dev.db, via DATABASE_URL)
+- [x] Gerador do documento no repositório (`docs/gerador/`, docx + marked; PDF pelo Word):
+  `cd docs/gerador`, `npm install`, `npm run entrega02 -- --video=URL`, `npm run pdf02`
+  → `entrega/compartiLAR-Entrega02.docx` e `.pdf` (17 páginas). Sem o --video, sai "[LINK VIDEO PENDENTE]".
+- [ ] Regerar o documento com o link do vídeo (quando o João mandar) e enviar
 - [ ] Vídeo de demonstração (João?) e envio
 
 ## Ideias para depois
