@@ -1,0 +1,139 @@
+@startuml classes-servicos-1
+!pragma layout elk
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+skinparam packageStyle rectangle
+hide empty members
+
+title compartiLAR - Modelo de Classes de Projeto (2/3): Contas, Anúncios e Busca
+
+package "Controllers (HTTP)" {
+  class AuthController {
+    + cadastrarEstudante(req, res)
+    + confirmarEmail(req, res)
+    + cadastrarProprietario(req, res)
+    + login(req, res)
+    + solicitarRedefinicaoSenha(req, res)
+    + redefinirSenha(req, res)
+  }
+  class PerfilController {
+    + obter(req, res)
+    + atualizar(req, res)
+    + salvarConvivencia(req, res)
+  }
+  class MoradiaController {
+    + anunciar(req, res)
+    + listarMinhas(req, res)
+    + editar(req, res)
+    + alterarStatus(req, res)
+    + atualizarVaga(req, res)
+    + vincularMorador(req, res)
+  }
+  class BuscaController {
+    + buscar(req, res)
+    + mapa(req, res)
+    + detalhar(req, res)
+  }
+}
+
+package "Services (regras de negócio)" {
+  class AuthService {
+    + cadastrarEstudante(dados : CadastroEstudanteDTO) : Usuario
+    + confirmarEmail(email : string, codigo : string) : void
+    + cadastrarProprietario(dados : CadastroProprietarioDTO) : Usuario
+    + login(email : string, senha : string) : SessaoDTO
+    + solicitarRedefinicaoSenha(email : string) : void
+    + redefinirSenha(email : string, codigo : string, novaSenha : string) : void
+    - validarEmailInstitucional(email : string) : void
+    - gerarCodigo(usuarioId : number, tipo : TipoCodigo) : string
+  }
+  class PerfilService {
+    + obterPerfil(usuarioId : number) : PerfilDTO
+    + atualizarPerfil(usuarioId : number, dados : AtualizarPerfilDTO) : PerfilDTO
+    + salvarPerfilConvivencia(usuarioId : number, dados : PerfilConvivenciaDTO) : PerfilConvivencia
+  }
+  class MoradiaService {
+    + anunciar(anuncianteId : number, dados : NovaMoradiaDTO) : Moradia
+    + listarDoAnunciante(anuncianteId : number) : Moradia[]
+    + editar(anuncianteId : number, moradiaId : number, dados : EditarMoradiaDTO) : Moradia
+    + alterarStatus(anuncianteId : number, moradiaId : number, status : StatusMoradia) : Moradia
+    + atualizarVaga(anuncianteId : number, vagaId : number, dados : VagaDTO) : Vaga
+    + vincularMorador(anuncianteId : number, moradiaId : number, estudanteId : number) : Morador
+    - garantirDono(anuncianteId : number, moradiaId : number) : Moradia
+  }
+  class BuscaService {
+    + buscar(filtros : FiltrosBuscaDTO) : Pagina<ResumoMoradiaDTO>
+    + listarParaMapa(filtros : FiltrosBuscaDTO) : PontoMapaDTO[]
+    + detalhar(moradiaId : number) : DetalheMoradiaDTO
+  }
+}
+
+package "Componentes de apoio" {
+  class CalculadoraDistancia {
+    + {static} haversineMetros(a : Coordenada, b : Coordenada) : number
+    + {static} tempoAPeMinutos(metros : number) : number
+  }
+  class TokenService {
+    + gerar(usuario : Usuario) : string
+    + verificar(token : string) : PayloadToken
+  }
+  class SenhaHasher {
+    + gerarHash(senha : string) : string
+    + comparar(senha : string, hash : string) : boolean
+  }
+  interface EmailService {
+    + enviarCodigo(email : string, codigo : string, tipo : TipoCodigo) : void
+    + enviarNotificacao(email : string, assunto : string, texto : string) : void
+  }
+  class ConsoleEmailService
+}
+
+package "Repositories (acesso a dados, Prisma)" {
+  interface UsuarioRepository {
+    + criar(dados) : Usuario
+    + buscarPorEmail(email : string) : Usuario
+    + buscarPorId(id : number) : Usuario
+    + atualizar(id : number, dados) : Usuario
+  }
+  interface CodigoRepository {
+    + criar(dados) : CodigoVerificacao
+    + buscarValido(usuarioId : number, tipo : TipoCodigo) : CodigoVerificacao
+    + registrarTentativa(id : number) : void
+    + remover(id : number) : void
+  }
+  interface MoradiaRepository {
+    + criar(dados) : Moradia
+    + buscarPorId(id : number) : Moradia
+    + buscarDetalhe(id : number) : Moradia
+    + listarPorAnunciante(anuncianteId : number) : Moradia[]
+    + pesquisar(filtros : FiltrosBuscaDTO) : Pagina<Moradia>
+    + atualizar(id : number, dados) : Moradia
+  }
+  interface CampusRepository {
+    + listar() : Campus[]
+  }
+}
+
+AuthController --> AuthService
+PerfilController --> PerfilService
+MoradiaController --> MoradiaService
+BuscaController --> BuscaService
+
+AuthService --> UsuarioRepository
+AuthService --> CodigoRepository
+AuthService --> SenhaHasher
+AuthService --> TokenService
+AuthService --> EmailService
+ConsoleEmailService ..|> EmailService
+PerfilService --> UsuarioRepository
+MoradiaService --> MoradiaRepository
+MoradiaService --> CampusRepository
+MoradiaService ..> CalculadoraDistancia
+BuscaService --> MoradiaRepository
+BuscaService ..> CalculadoraDistancia
+@enduml

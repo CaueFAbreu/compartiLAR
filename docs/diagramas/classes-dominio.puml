@@ -1,0 +1,274 @@
+@startuml classes-dominio
+!pragma layout elk
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+hide empty members
+
+title compartiLAR - Modelo de Classes de Projeto (1/3): Domínio
+
+' ===== Enumerações =====
+enum Papel {
+  ESTUDANTE
+  PROPRIETARIO
+  MODERADOR
+}
+enum StatusUsuario {
+  PENDENTE
+  ATIVO
+  SUSPENSO
+}
+enum TipoMoradia {
+  REPUBLICA
+  APARTAMENTO
+  CASA
+  KITNET
+  QUARTO
+}
+enum StatusMoradia {
+  AGUARDANDO
+  ATIVA
+  PAUSADA
+  REMOVIDA
+}
+enum StatusInteresse {
+  PENDENTE
+  ACEITO
+  RECUSADO
+  CANCELADO
+}
+
+' ===== Contas e perfis =====
+class Usuario {
+  - id : number
+  - nome : string
+  - email : string
+  - senhaHash : string
+  - telefone : string
+  - fotoUrl : string
+  - papel : Papel
+  - status : StatusUsuario
+  - suspensoAte : Date
+  - criadoEm : Date
+}
+
+class Estudante {
+  - usuarioId : number
+  - cursoId : number
+  - periodo : number
+  - apresentacao : string
+}
+
+class Proprietario {
+  - usuarioId : number
+  - cpf : string
+  - verificacao : VerificacaoProprietario
+  - verificadoPorId : number
+  - motivoRecusa : string
+}
+
+class PerfilConvivencia {
+  - estudanteId : number
+  - horarioSono : HorarioSono
+  - organizacao : number
+  - festasVisitas : Frequencia
+  - fumante : boolean
+  - temPet : boolean
+  - aceitaPet : boolean
+  - silencioEstudo : number
+  - visitasPernoite : boolean
+  - localEstudo : LocalEstudo
+  - divisaoTarefas : DivisaoTarefas
+  - permanencia : Permanencia
+}
+
+class CodigoVerificacao {
+  - id : number
+  - usuarioId : number
+  - tipo : TipoCodigo
+  - codigoHash : string
+  - tentativas : number
+  - expiraEm : Date
+}
+
+class Campus {
+  - id : number
+  - nome : string
+  - latitude : number
+  - longitude : number
+}
+
+class Curso {
+  - id : number
+  - nome : string
+  - campusId : number
+}
+
+' ===== Anúncios =====
+class Moradia {
+  - id : number
+  - anuncianteId : number
+  - tipo : TipoMoradia
+  - modalidade : Modalidade
+  - titulo : string
+  - descricao : string
+  - logradouro : string
+  - numero : string
+  - bairro : string
+  - cep : string
+  - latitude : number
+  - longitude : number
+  - publico : Publico
+  - aceitaPet : boolean
+  - permiteFumar : boolean
+  - permiteVisitas : boolean
+  - numMoradores : number
+  - status : StatusMoradia
+  - ocultaModeracao : boolean
+  - criadoEm : Date
+}
+
+class Vaga {
+  - id : number
+  - moradiaId : number
+  - tipoQuarto : TipoQuarto
+  - valorAluguel : number
+  - valorContas : number
+  - valorCondominio : number
+  - disponivelEm : Date
+  - status : StatusVaga
+}
+
+class FotoMoradia {
+  - id : number
+  - moradiaId : number
+  - url : string
+  - ordem : number
+}
+
+class Comodidade {
+  - id : number
+  - nome : string
+}
+
+class DistanciaCampus {
+  - moradiaId : number
+  - campusId : number
+  - distanciaMetros : number
+}
+
+class Morador {
+  - moradiaId : number
+  - estudanteId : number
+  - status : StatusMorador
+  - desde : Date
+}
+
+' ===== Contato =====
+class Interesse {
+  - id : number
+  - estudanteId : number
+  - vagaId : number
+  - mensagem : string
+  - status : StatusInteresse
+  - criadoEm : Date
+  - respondidoEm : Date
+}
+
+class Visita {
+  - id : number
+  - interesseId : number
+  - dataHora : Date
+  - status : StatusVisita
+}
+
+' ===== Convivência =====
+class ProcuraColega {
+  - id : number
+  - estudanteId : number
+  - campusId : number
+  - orcamentoMax : number
+  - tipoDesejado : TipoMoradia
+  - dataMudanca : Date
+  - ativa : boolean
+}
+
+class ConviteColega {
+  - id : number
+  - remetenteId : number
+  - procuraId : number
+  - mensagem : string
+  - status : StatusConvite
+}
+
+class Favorito {
+  - estudanteId : number
+  - moradiaId : number
+  - criadoEm : Date
+}
+
+' ===== Confiança e moderação =====
+class Avaliacao {
+  - id : number
+  - estudanteId : number
+  - moradiaId : number
+  - notaCustoBeneficio : number
+  - notaLocalizacao : number
+  - notaConservacao : number
+  - notaConvivencia : number
+  - comentario : string
+  - respostaAnunciante : string
+}
+
+class Denuncia {
+  - id : number
+  - denuncianteId : number
+  - moradiaId : number
+  - moderadorId : number
+  - motivo : MotivoDenuncia
+  - status : StatusDenuncia
+  - justificativa : string
+  - resolvidaEm : Date
+}
+
+' ===== Relacionamentos =====
+Usuario "1" -- "0..1" Estudante
+Usuario "1" -- "0..1" Proprietario
+Usuario "1" *-- "0..*" CodigoVerificacao
+Estudante "1" *-- "0..1" PerfilConvivencia
+Curso "1" -- "0..*" Estudante
+Campus "1" -- "0..*" Curso
+
+Usuario "1" -- "0..*" Moradia : anuncia >
+Moradia "1" *-- "1..*" Vaga
+Moradia "1" *-- "0..*" FotoMoradia
+Moradia "0..*" -- "0..*" Comodidade
+Moradia "1" *-- "0..*" DistanciaCampus
+Campus "1" -- "0..*" DistanciaCampus
+Moradia "1" -- "0..*" Morador
+Estudante "1" -- "0..*" Morador
+
+Estudante "1" -- "0..*" Interesse : demonstra >
+Vaga "1" -- "0..*" Interesse
+Interesse "1" *-- "0..*" Visita
+
+Estudante "1" -- "0..*" ProcuraColega
+ProcuraColega "1" *-- "0..*" ConviteColega
+Estudante "1" -- "0..*" Favorito
+Moradia "1" -- "0..*" Favorito
+
+Estudante "1" -- "0..*" Avaliacao
+Moradia "1" -- "0..*" Avaliacao
+Usuario "1" -- "0..*" Denuncia : registra >
+Moradia "1" -- "0..*" Denuncia
+
+Usuario ..> Papel
+Usuario ..> StatusUsuario
+Moradia ..> TipoMoradia
+Moradia ..> StatusMoradia
+Interesse ..> StatusInteresse
+@enduml

@@ -1,0 +1,69 @@
+# compartiLAR — Projeto prático de Engenharia de Software (UFU)
+
+Enunciado: `C:\Users\cauea\Downloads\Projeto Prático de Engenharia de Software.pdf`.
+Documentação da Entrega 01 em `docs/entrega-01/` (escopo, backlog US01–US17, sprints,
+casos de uso, modelo conceitual, protótipo).
+
+## Modo de trabalho da Entrega 02 (exceção combinada em 30/11/2026)
+
+Prazo curto, então vale o **modo entrega** só para esta etapa:
+- cada passo é uma fatia maior (ex.: "autenticação completa: backend + testes");
+- Claude escreve o código, roda lint/testes e mostra a saída;
+- Cauê revisa em checkpoints por fatia; decisões de produto continuam sendo perguntadas.
+
+## Situação
+
+- **Prazo da Entrega 02: 01/12/2026, 23:59.**
+- Em 30/11/2026 o repositório só tinha a documentação da Entrega 01 (nenhum código).
+- Entrega 01 concluída (parte do João também).
+
+## Entrega 02 — o que o enunciado pede
+
+1. Modelo de classes de projeto (classes, relacionamentos, atributos, métodos), coerente
+   com o modelo conceitual, e **rastreabilidade**: quais métodos implementam cada história.
+2. MVP funcionando, com link do vídeo de demonstração e link do código no Git.
+
+## Decisões
+
+- **Stack enxuta (opção C):** backend Node + Express + TypeScript em camadas
+  (controllers, services, repositories), Prisma com **SQLite** (troca para PostgreSQL é
+  mudar o provider), Jest; frontend React + Vite + TypeScript + Leaflet.
+  Sem deploy, sem Docker e sem e-mail real (código de confirmação simulado). Justificar no
+  documento.
+- **Modelo de classes:** cobre as 17 histórias; a rastreabilidade marca o que está
+  implementado no MVP.
+- **Escopo do MVP, em ordem (corta-se do fim se faltar tempo):**
+  1. US01 + US03 — cadastro (`@ufu.br`, senha com hash, confirmação simulada) e login JWT
+  2. US05 — anunciar moradia com vagas (local marcado no mapa; distância aos campi por haversine)
+  3. US07 + US09 — busca com filtros e detalhes
+  4. US08 — mapa
+  5. US10 — demonstrar interesse
+  6. (se sobrar) US04 + US12 — perfil de convivência e compatibilidade
+
+## Próximos passos (checklist da entrega)
+
+- [x] Prazo, escopo e modo de trabalho combinados; este arquivo criado
+- [x] Modelo de classes (PlantUML em `docs/diagramas/`) + rastreabilidade inicial
+  (render: `java -jar C:\Users\cauea\Downloads\plantuml-1.2026.10.jar -tpng <arquivo>.puml`;
+  o diagrama 3/3 ficou largo demais — ajustar layout na fatia do documento)
+- [x] Esqueleto do backend (Express 5, Prisma 6/SQLite com schema completo do ER, Jest,
+  ESLint) e seed de campi, cursos e comodidades
+- [x] Parte do João definida (opção C), página: https://claude.ai/artifact/8t9S8vXN6fvWQaHQcH9YCG
+  - seg 30/11 22h: coordenadas dos campi; ter 01/12 12h: `dados-demo.json` (12 moradias,
+    formato na página); ter 15h: roteiro; ter 22h: teste manual + link do vídeo
+- [ ] Seed que carrega `backend/prisma/dados-demo.json` (cria anunciantes, moradias, vagas, distâncias)
+- Decisões confirmadas: tempo a pé = linha reta ÷ 80 m/min; valores em Float (reais)
+- [ ] US01 + US03
+- [ ] US05
+- [ ] US07 + US09
+- [ ] US08
+- [ ] US10
+- [ ] Frontend das telas acima
+- [ ] README atualizado (como rodar) e rastreabilidade final
+- [ ] Documento da Entrega 02 (PDF) com links do vídeo e do Git
+- [ ] Vídeo de demonstração (João?) e envio
+
+## Ideias para depois
+
+- Deploy, PostgreSQL + Docker Compose, e-mail real, upload de fotos em nuvem,
+  geocodificação de endereço; histórias US02, US06, US11, US13–US17.

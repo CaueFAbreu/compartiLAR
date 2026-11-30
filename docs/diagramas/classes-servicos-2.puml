@@ -1,0 +1,141 @@
+@startuml classes-servicos-2
+!pragma layout elk
+skinparam shadowing false
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+skinparam packageStyle rectangle
+hide empty members
+
+title compartiLAR - Modelo de Classes de Projeto (3/3): Contato, Convivência e Confiança
+
+package "Controllers (HTTP)" {
+  class InteresseController {
+    + registrar(req, res)
+    + listarMeus(req, res)
+    + cancelar(req, res)
+    + listarInteressados(req, res)
+    + responder(req, res)
+    + agendarVisita(req, res)
+    + atualizarVisita(req, res)
+  }
+  class ConvivenciaController {
+    + compatibilidade(req, res)
+    + publicarProcura(req, res)
+    + listarProcuras(req, res)
+    + enviarConvite(req, res)
+    + responderConvite(req, res)
+  }
+  class FavoritoController {
+    + favoritar(req, res)
+    + desfavoritar(req, res)
+    + listar(req, res)
+    + comparar(req, res)
+  }
+  class ConfiancaController {
+    + avaliar(req, res)
+    + responderAvaliacao(req, res)
+    + denunciar(req, res)
+  }
+  class ModeracaoController {
+    + denunciasPendentes(req, res)
+    + decidirDenuncia(req, res)
+    + proprietariosPendentes(req, res)
+    + verificarProprietario(req, res)
+  }
+}
+
+package "Services (regras de negócio)" {
+  class InteresseService {
+    + registrarInteresse(estudanteId : number, vagaId : number, mensagem : string) : Interesse
+    + listarMeusInteresses(estudanteId : number) : Interesse[]
+    + cancelarInteresse(estudanteId : number, interesseId : number) : Interesse
+    + listarInteressados(anuncianteId : number, moradiaId : number) : Interesse[]
+    + responderInteresse(anuncianteId : number, interesseId : number, aceitar : boolean) : Interesse
+    + agendarVisita(usuarioId : number, interesseId : number, dataHora : Date) : Visita
+    + atualizarVisita(usuarioId : number, visitaId : number, status : StatusVisita) : Visita
+  }
+  class CompatibilidadeService {
+    + calcularParaMoradia(estudanteId : number, moradiaId : number) : ResultadoCompatibilidade
+  }
+  class ColegaService {
+    + publicarProcura(estudanteId : number, dados : ProcuraDTO) : ProcuraColega
+    + listarProcuras(filtros : FiltrosProcuraDTO) : ProcuraColega[]
+    + enviarConvite(remetenteId : number, procuraId : number, mensagem : string) : ConviteColega
+    + responderConvite(estudanteId : number, conviteId : number, aceitar : boolean) : ConviteColega
+  }
+  class FavoritoService {
+    + favoritar(estudanteId : number, moradiaId : number) : Favorito
+    + desfavoritar(estudanteId : number, moradiaId : number) : void
+    + listar(estudanteId : number) : ResumoMoradiaDTO[]
+    + comparar(estudanteId : number, moradiaIds : number[]) : ComparacaoDTO
+  }
+  class AvaliacaoService {
+    + avaliar(estudanteId : number, moradiaId : number, dados : AvaliacaoDTO) : Avaliacao
+    + responder(anuncianteId : number, avaliacaoId : number, texto : string) : Avaliacao
+    + listarDaMoradia(moradiaId : number) : Avaliacao[]
+    - verificarElegibilidade(estudanteId : number, moradiaId : number) : void
+  }
+  class DenunciaService {
+    + denunciar(usuarioId : number, moradiaId : number, motivo : MotivoDenuncia, descricao : string) : Denuncia
+    - ocultarSeAtingirLimite(moradiaId : number) : void
+  }
+  class ModeracaoService {
+    + listarDenunciasPendentes() : Denuncia[]
+    + decidirDenuncia(moderadorId : number, denunciaId : number, procedente : boolean, justificativa : string) : Denuncia
+    + listarProprietariosPendentes() : Proprietario[]
+    + verificarProprietario(moderadorId : number, usuarioId : number, aprovar : boolean, motivo : string) : Proprietario
+    + suspenderUsuario(moderadorId : number, usuarioId : number, ate : Date) : Usuario
+  }
+}
+
+package "Componentes de apoio" {
+  class CalculadoraCompatibilidade {
+    + {static} calcular(a : PerfilConvivencia, b : PerfilConvivencia) : ResultadoCompatibilidade
+    + {static} calcularComMoradores(perfil : PerfilConvivencia, moradores : PerfilConvivencia[]) : ResultadoCompatibilidade
+  }
+  interface EmailService
+}
+
+package "Repositories (acesso a dados, Prisma)" {
+  interface InteresseRepository
+  interface VisitaRepository
+  interface MoradiaRepository
+  interface PerfilRepository
+  interface ProcuraRepository
+  interface FavoritoRepository
+  interface AvaliacaoRepository
+  interface DenunciaRepository
+  interface UsuarioRepository
+}
+
+InteresseController --> InteresseService
+ConvivenciaController --> CompatibilidadeService
+ConvivenciaController --> ColegaService
+FavoritoController --> FavoritoService
+ConfiancaController --> AvaliacaoService
+ConfiancaController --> DenunciaService
+ModeracaoController --> ModeracaoService
+
+InteresseService --> InteresseRepository
+InteresseService --> VisitaRepository
+InteresseService --> MoradiaRepository
+InteresseService --> EmailService
+CompatibilidadeService --> PerfilRepository
+CompatibilidadeService --> MoradiaRepository
+CompatibilidadeService ..> CalculadoraCompatibilidade
+ColegaService --> ProcuraRepository
+FavoritoService --> FavoritoRepository
+FavoritoService --> MoradiaRepository
+AvaliacaoService --> AvaliacaoRepository
+AvaliacaoService --> InteresseRepository
+DenunciaService --> DenunciaRepository
+DenunciaService --> MoradiaRepository
+ModeracaoService --> DenunciaRepository
+ModeracaoService --> UsuarioRepository
+ModeracaoService --> MoradiaRepository
+ModeracaoService --> EmailService
+@enduml
