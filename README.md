@@ -43,7 +43,10 @@ As demais histórias (US02, US04, US06 e US11 a US17) estão modeladas no diagra
 | PostgreSQL com Docker | SQLite (arquivo local) | Roda com `npm install`, sem instalar banco. Trocar para PostgreSQL é mudar o `provider` no `schema.prisma`. |
 | Envio real de e-mail | E-mail simulado: a mensagem aparece no terminal da API | Sem conta em provedor de e-mail. Trocar é implementar a interface `EmailService`. |
 | Upload de fotos para a nuvem | Fotos por link de imagem | Sem serviço de armazenamento. |
+| Geocodificação do endereço (UC05) | O anunciante marca o local no mapa | Sem chave de API externa. |
 | Rota a pé de um serviço de mapas (RN02) | Distância em linha reta (fórmula de haversine) a 80 m/min | Sem chave de API externa. |
+| Nova tentativa quando o e-mail falha (UC10 5a) | O interesse é mantido e a falha vai para o log | O e-mail já é simulado. |
+| Local exato no mapa após o aceite (UC08 3a) e oferta de cadastro como proprietário (UC01 2a) | Região aproximada sempre; mensagem explica a exigência do `@ufu.br` | Dependem da US11 e da US02, fora do MVP. |
 | Deploy em nuvem | Execução local | Prazo da entrega. |
 
 ## Como rodar
@@ -107,6 +110,9 @@ Para criar uma conta nova, use qualquer e-mail terminado em `@ufu.br` e pegue o 
 | `backend` | `npm run db:reset` | Apaga o banco e recria com os dados de demonstração |
 | `backend` | `npm run demo:validar` | Confere o arquivo de moradias de demonstração sem mexer no banco |
 | `frontend` | `npm run build` | Verifica os tipos e gera a versão de produção |
+| `frontend` | `npm run lint` | Verifica o estilo e erros comuns do código |
+| `e2e` | `npm run teste` | Teste de ponta a ponta no navegador (Edge; `NAVEGADOR=chrome` para o Chrome). Requer `npm run build` no backend e no frontend e usa uma cópia do banco. Rode no PowerShell ou no Prompt de Comando: no Git Bash o Edge pode não abrir |
+| `e2e` | `npm run capturas` | Regera as capturas de tela do documento em `docs/entrega-02/telas/` |
 
 Para trocar as moradias de demonstração, crie `backend/prisma/dados-demo.json` no mesmo formato de [dados-demo.exemplo.json](backend/prisma/dados-demo.exemplo.json) e rode `npm run db:reset`.
 
@@ -146,7 +152,9 @@ Os services dependem de **interfaces** de repositório, não do Prisma. Por isso
 | # | Artefato | Arquivo |
 |---|---|---|
 | 1 | Modelo de classes de projeto e rastreabilidade (história → métodos → rotas) | [01-modelo-de-classes.md](docs/entrega-02/01-modelo-de-classes.md) |
-| 2 | Produto mínimo viável | Este repositório ([backend/](backend/) e [frontend/](frontend/)) |
+| 2 | Produto final: vídeo, código-fonte, funcionalidades, telas, qualidade e simplificações | [02-produto-final.md](docs/entrega-02/02-produto-final.md) |
+
+O documento entregue (DOCX/PDF no padrão ABNT) é gerado a partir desses arquivos pelo [gerador de documentos](docs/gerador/). O teste de ponta a ponta no navegador e as capturas de tela ficam em [e2e/](e2e/).
 
 Os diagramas são versionados como código em [docs/diagramas/](docs/diagramas/) (PlantUML).
 
@@ -155,7 +163,7 @@ Os diagramas são versionados como código em [docs/diagramas/](docs/diagramas/)
 | Camada | Tecnologias |
 |---|---|
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router, Leaflet (mapas com OpenStreetMap) |
-| Backend | Node.js 22, TypeScript, Express 5, Zod, JWT, bcrypt, arquitetura em camadas |
+| Backend | Node.js 22, TypeScript, Express 5, Zod, JWT, bcryptjs, arquitetura em camadas |
 | Dados | Prisma ORM com SQLite no MVP (PostgreSQL previsto) |
 | Qualidade | Jest, Supertest, ESLint e GitHub Actions (CI: tipos, lint, testes e build a cada push) |
 

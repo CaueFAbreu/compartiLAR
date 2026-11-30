@@ -58,6 +58,7 @@ package "Services (regras de negócio)" {
     + responderInteresse(anuncianteId : number, interesseId : number, aceitar : boolean) : Interesse
     + agendarVisita(usuarioId : number, interesseId : number, dataHora : Date) : Visita
     + atualizarVisita(usuarioId : number, visitaId : number, status : StatusVisita) : Visita
+    - notificarAnunciante(moradia, estudanteId : number, mensagem : string) : void
   }
   class CompatibilidadeService {
     + calcularParaMoradia(estudanteId : number, moradiaId : number) : ResultadoCompatibilidade

@@ -120,6 +120,7 @@ class Moradia {
   - numero : string
   - bairro : string
   - cep : string
+  - complemento : string
   - latitude : number
   - longitude : number
   - publico : Publico
@@ -127,6 +128,8 @@ class Moradia {
   - permiteFumar : boolean
   - permiteVisitas : boolean
   - numMoradores : number
+  - divisaoDespesas : string
+  - mobiliaInclusa : string
   - status : StatusMoradia
   - ocultaModeracao : boolean
   - criadoEm : Date
@@ -148,11 +151,17 @@ class FotoMoradia {
   - moradiaId : number
   - url : string
   - ordem : number
+  - comodo : string
 }
 
 class Comodidade {
   - id : number
   - nome : string
+}
+
+class MoradiaComodidade <<associação>> {
+  - moradiaId : number
+  - comodidadeId : number
 }
 
 class DistanciaCampus {
@@ -194,6 +203,7 @@ class ProcuraColega {
   - orcamentoMax : number
   - tipoDesejado : TipoMoradia
   - dataMudanca : Date
+  - descricao : string
   - ativa : boolean
 }
 
@@ -203,6 +213,7 @@ class ConviteColega {
   - procuraId : number
   - mensagem : string
   - status : StatusConvite
+  - criadoEm : Date
 }
 
 class Favorito {
@@ -222,6 +233,7 @@ class Avaliacao {
   - notaConvivencia : number
   - comentario : string
   - respostaAnunciante : string
+  - criadoEm : Date
 }
 
 class Denuncia {
@@ -230,8 +242,10 @@ class Denuncia {
   - moradiaId : number
   - moderadorId : number
   - motivo : MotivoDenuncia
+  - descricao : string
   - status : StatusDenuncia
   - justificativa : string
+  - criadoEm : Date
   - resolvidaEm : Date
 }
 
@@ -247,6 +261,7 @@ Usuario "1" -- "0..*" Moradia : anuncia >
 Moradia "1" *-- "1..*" Vaga
 Moradia "1" *-- "0..*" FotoMoradia
 Moradia "0..*" -- "0..*" Comodidade
+(Moradia, Comodidade) .. MoradiaComodidade
 Moradia "1" *-- "0..*" DistanciaCampus
 Campus "1" -- "0..*" DistanciaCampus
 Moradia "1" -- "0..*" Morador

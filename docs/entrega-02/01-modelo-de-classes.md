@@ -25,6 +25,13 @@ O modelo está dividido em três diagramas, versionados como código em [docs/di
 
 Nos diagramas, `+` indica método público e `-` (quadrado vermelho) indica método privado; métodos sublinhados são estáticos. Setas contínuas indicam dependência por associação (o serviço recebe o repositório no construtor) e setas tracejadas indicam uso.
 
+Para facilitar a leitura, os diagramas simplificam dois pontos da implementação em TypeScript:
+
+- **Retornos assíncronos:** os métodos dos services e dos repositórios que acessam o banco ou enviam e-mail retornam `Promise<T>` no código; o diagrama mostra apenas `T`. As buscas por um único registro podem retornar `null` quando ele não existe.
+- **Enumerações:** o diagrama de domínio detalha as 5 enumerações principais. As outras 16 (como `TipoQuarto`, `StatusVaga` e `MotivoDenuncia`) aparecem como tipo dos atributos e têm os mesmos valores do modelo conceitual da Entrega 01.
+
+A tabela de junção `MORADIA_COMODIDADE` do modelo conceitual aparece como a classe de associação `MoradiaComodidade`.
+
 <!-- paisagem -->
 <!-- fonte: Elaborado pelos autores (2026). -->
 ![Modelo de classes: domínio](../diagramas/classes-dominio.png)
@@ -77,3 +84,4 @@ Cada história implementada tem testes unitários dos services (com repositório
 | US05 | `MoradiaService.test.ts` (12), `moradias.test.ts` (8) | Fotos de 1 a 10, vagas e imóvel inteiro, comodidades, distância até os campi, anúncio de proprietário aguardando verificação |
 | US07, US08 e US09 | `BuscaService.test.ts` (19), `CalculadoraDistancia.test.ts` (15) | Filtros combinados, RN01 (valor total e "a partir de"), RN02 (distância e tempo a pé), ordenação, paginação, localização aproximada, detalhes sem endereço exato |
 | US10 | `InteresseService.test.ts` (13), `interesses.test.ts` (4) | Interesse no próprio anúncio, interesse repetido, vaga ocupada, falha no envio do e-mail, cancelamento |
+| Infraestrutura da API | `app.test.ts` (2) | Rota de saúde (`/saude`) e resposta padronizada para rota inexistente |

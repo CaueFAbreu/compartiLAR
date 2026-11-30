@@ -1,0 +1,13 @@
+{
+  "name": "compartilar-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Teste de ponta a ponta no navegador e capturas de tela do MVP (Playwright controlando o Edge ou o Chrome instalado)",
+  "scripts": {
+    "teste": "node teste.mjs",
+    "capturas": "node capturas.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49"
+  }
+}

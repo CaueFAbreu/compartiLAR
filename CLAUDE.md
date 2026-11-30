@@ -11,11 +11,22 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - Claude escreve o código, roda lint/testes e mostra a saída;
 - Cauê revisa em checkpoints por fatia; decisões de produto continuam sendo perguntadas.
 
-## Situação
+## Situação (30/11/2026, fim do dia)
 
 - **Prazo da Entrega 02: 01/12/2026, 23:59.**
-- Em 30/11/2026 o repositório só tinha a documentação da Entrega 01 (nenhum código).
-- Entrega 01 concluída (parte do João também).
+- MVP completo e no GitHub: US01, US03, US05, US07, US08, US09, US10; 106 testes; CI verde.
+- Documento gerado (17 p.), falta só o link do vídeo. Revisão de fechamento feita e corrigida
+  (diagrama de domínio confere campo a campo com o schema; simplificações completas; E2E versionado).
+- Entrega 01 concluída (parte do João também). Da Entrega 02, o João já mandou as coordenadas dos campi.
+
+## Próximos passos (01/12)
+
+- [ ] ~12h: receber o `dados-demo.json` do João (**ainda não recebido**) → `npm run demo:validar`
+  → `npm run db:reset` (o Claude não pode rodar o reset; o Cauê roda) → `npm run capturas` em `e2e/`
+  se quiser as telas com os dados dele
+- [ ] ~15h: revisar o roteiro do João
+- [ ] até 22h: link do vídeo → em `docs/gerador`: `npm run entrega02 -- --video=URL` e `npm run pdf02`
+  → conferir o PDF → enviar até 23:59
 
 ## Entrega 02 — o que o enunciado pede
 
@@ -40,7 +51,7 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
   5. US10 — demonstrar interesse
   6. (se sobrar) US04 + US12 — perfil de convivência e compatibilidade
 
-## Próximos passos (checklist da entrega)
+## Histórico da Entrega 02 (checklist de 30/11)
 
 - [x] Prazo, escopo e modo de trabalho combinados; este arquivo criado
 - [x] Modelo de classes (PlantUML em `docs/diagramas/`) + rastreabilidade inicial
@@ -78,6 +89,12 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - [ ] Vídeo de demonstração (João?) e envio
 
 ## Ideias para depois
+
+- US04 + US12 (perfil de convivência e compatibilidade): diferencial do produto, aparece no protótipo
+- Testes extras: aluguel ≤ 0, selo "verificado", rotas de reenvio e de solicitar redefinição,
+  confirmarEmail com e-mail inexistente, redefinição com código errado
+- Aviso no log quando JWT_SECRET cai no valor padrão; otimizar os PNGs das telas (~1,5 MB cada)
+- Rodar o E2E no CI (exige instalar navegador no runner)
 
 - Deploy, PostgreSQL + Docker Compose, e-mail real, upload de fotos em nuvem,
   geocodificação de endereço; histórias US02, US06, US11, US13–US17.
