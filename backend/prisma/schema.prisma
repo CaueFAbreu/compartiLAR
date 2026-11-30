@@ -1,0 +1,444 @@
+// Schema derivado do modelo conceitual (docs/entrega-01/05-modelo-conceitual.md)
+// e do modelo de classes de domínio (docs/diagramas/classes-dominio.puml).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ===== Enumerações =====
+
+enum Papel {
+  ESTUDANTE
+  PROPRIETARIO
+  MODERADOR
+}
+
+enum StatusUsuario {
+  PENDENTE
+  ATIVO
+  SUSPENSO
+}
+
+enum VerificacaoProprietario {
+  AGUARDANDO
+  APROVADO
+  RECUSADO
+}
+
+enum TipoCodigo {
+  CONFIRMACAO
+  REDEFINICAO_SENHA
+}
+
+enum HorarioSono {
+  CEDO
+  TARDE
+  VARIAVEL
+}
+
+enum Frequencia {
+  NUNCA
+  AS_VEZES
+  FREQUENTE
+}
+
+enum LocalEstudo {
+  CASA
+  BIBLIOTECA
+  AMBOS
+}
+
+enum DivisaoTarefas {
+  ESCALA
+  CADA_UM
+  DIARISTA
+}
+
+enum Permanencia {
+  SEMESTRE
+  ANO
+  CURSO
+}
+
+enum TipoMoradia {
+  REPUBLICA
+  APARTAMENTO
+  CASA
+  KITNET
+  QUARTO
+}
+
+enum Modalidade {
+  VAGAS
+  IMOVEL_INTEIRO
+}
+
+enum Publico {
+  MASCULINO
+  FEMININO
+  MISTO
+}
+
+enum StatusMoradia {
+  AGUARDANDO
+  ATIVA
+  PAUSADA
+  REMOVIDA
+}
+
+enum TipoQuarto {
+  INDIVIDUAL
+  COMPARTILHADO
+}
+
+enum StatusVaga {
+  DISPONIVEL
+  OCUPADA
+}
+
+enum StatusMorador {
+  CONVIDADO
+  CONFIRMADO
+  SAIU
+}
+
+enum StatusInteresse {
+  PENDENTE
+  ACEITO
+  RECUSADO
+  CANCELADO
+}
+
+enum StatusVisita {
+  PROPOSTA
+  CONFIRMADA
+  CANCELADA
+  REALIZADA
+  NAO_REALIZADA
+}
+
+enum StatusConvite {
+  PENDENTE
+  ACEITO
+  RECUSADO
+}
+
+enum MotivoDenuncia {
+  GOLPE
+  ANUNCIO_FALSO
+  DISCRIMINACAO
+  INADEQUADO
+  OUTRO
+}
+
+enum StatusDenuncia {
+  PENDENTE
+  PROCEDENTE
+  IMPROCEDENTE
+}
+
+// ===== Contas e perfis =====
+
+model Usuario {
+  id          Int           @id @default(autoincrement())
+  nome        String
+  email       String        @unique
+  senhaHash   String
+  telefone    String
+  fotoUrl     String?
+  papel       Papel
+  status      StatusUsuario @default(PENDENTE)
+  suspensoAte DateTime?
+  criadoEm    DateTime      @default(now())
+
+  estudante                Estudante?
+  proprietario             Proprietario?
+  proprietariosVerificados Proprietario[]      @relation("VerificadoPor")
+  codigos                  CodigoVerificacao[]
+  moradias                 Moradia[]
+  denuncias                Denuncia[]          @relation("Denunciante")
+  denunciasAnalisadas      Denuncia[]          @relation("Moderador")
+}
+
+model Estudante {
+  usuarioId    Int     @id
+  cursoId      Int
+  periodo      Int
+  apresentacao String?
+
+  usuario    Usuario            @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  curso      Curso              @relation(fields: [cursoId], references: [id])
+  perfil     PerfilConvivencia?
+  moradias   Morador[]
+  interesses Interesse[]
+  procuras   ProcuraColega[]
+  convites   ConviteColega[]
+  favoritos  Favorito[]
+  avaliacoes Avaliacao[]
+}
+
+model Proprietario {
+  usuarioId       Int                     @id
+  cpf             String                  @unique
+  verificacao     VerificacaoProprietario @default(AGUARDANDO)
+  verificadoPorId Int?
+  motivoRecusa    String?
+
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  verificadoPor Usuario? @relation("VerificadoPor", fields: [verificadoPorId], references: [id])
+}
+
+model PerfilConvivencia {
+  estudanteId     Int            @id
+  horarioSono     HorarioSono
+  organizacao     Int
+  festasVisitas   Frequencia
+  fumante         Boolean
+  temPet          Boolean
+  aceitaPet       Boolean
+  silencioEstudo  Int
+  visitasPernoite Boolean
+  localEstudo     LocalEstudo
+  divisaoTarefas  DivisaoTarefas
+  permanencia     Permanencia
+
+  estudante Estudante @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+}
+
+model CodigoVerificacao {
+  id         Int        @id @default(autoincrement())
+  usuarioId  Int
+  tipo       TipoCodigo
+  codigoHash String
+  tentativas Int        @default(0)
+  expiraEm   DateTime
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}
+
+model Campus {
+  id        Int    @id @default(autoincrement())
+  nome      String @unique
+  latitude  Float
+  longitude Float
+
+  cursos     Curso[]
+  distancias DistanciaCampus[]
+  procuras   ProcuraColega[]
+}
+
+model Curso {
+  id       Int    @id @default(autoincrement())
+  nome     String
+  campusId Int
+
+  campus     Campus      @relation(fields: [campusId], references: [id])
+  estudantes Estudante[]
+}
+
+// ===== Anúncios =====
+
+model Moradia {
+  id              Int           @id @default(autoincrement())
+  anuncianteId    Int
+  tipo            TipoMoradia
+  modalidade      Modalidade
+  titulo          String
+  descricao       String
+  logradouro      String
+  numero          String
+  bairro          String
+  cep             String
+  complemento     String?
+  latitude        Float
+  longitude       Float
+  publico         Publico
+  aceitaPet       Boolean
+  permiteFumar    Boolean
+  permiteVisitas  Boolean
+  numMoradores    Int
+  divisaoDespesas String?
+  mobiliaInclusa  String?
+  status          StatusMoradia @default(ATIVA)
+  ocultaModeracao Boolean       @default(false)
+  criadoEm        DateTime      @default(now())
+
+  anunciante  Usuario             @relation(fields: [anuncianteId], references: [id])
+  vagas       Vaga[]
+  fotos       FotoMoradia[]
+  comodidades MoradiaComodidade[]
+  distancias  DistanciaCampus[]
+  moradores   Morador[]
+  favoritos   Favorito[]
+  avaliacoes  Avaliacao[]
+  denuncias   Denuncia[]
+}
+
+model DistanciaCampus {
+  moradiaId       Int
+  campusId        Int
+  distanciaMetros Int
+
+  moradia Moradia @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+  campus  Campus  @relation(fields: [campusId], references: [id])
+
+  @@id([moradiaId, campusId])
+}
+
+model Comodidade {
+  id   Int    @id @default(autoincrement())
+  nome String @unique
+
+  moradias MoradiaComodidade[]
+}
+
+model MoradiaComodidade {
+  moradiaId    Int
+  comodidadeId Int
+
+  moradia    Moradia    @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+  comodidade Comodidade @relation(fields: [comodidadeId], references: [id])
+
+  @@id([moradiaId, comodidadeId])
+}
+
+model FotoMoradia {
+  id        Int     @id @default(autoincrement())
+  moradiaId Int
+  url       String
+  ordem     Int
+  comodo    String?
+
+  moradia Moradia @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+}
+
+model Vaga {
+  id              Int         @id @default(autoincrement())
+  moradiaId       Int
+  tipoQuarto      TipoQuarto?
+  valorAluguel    Float
+  valorContas     Float
+  valorCondominio Float?
+  disponivelEm    DateTime
+  status          StatusVaga  @default(DISPONIVEL)
+
+  moradia    Moradia     @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+  interesses Interesse[]
+}
+
+model Morador {
+  moradiaId   Int
+  estudanteId Int
+  status      StatusMorador @default(CONVIDADO)
+  desde       DateTime      @default(now())
+
+  moradia   Moradia   @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+  estudante Estudante @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+
+  @@id([moradiaId, estudanteId])
+}
+
+// ===== Contato =====
+
+model Interesse {
+  id           Int             @id @default(autoincrement())
+  estudanteId  Int
+  vagaId       Int
+  mensagem     String
+  status       StatusInteresse @default(PENDENTE)
+  criadoEm     DateTime        @default(now())
+  respondidoEm DateTime?
+
+  estudante Estudante @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+  vaga      Vaga      @relation(fields: [vagaId], references: [id], onDelete: Cascade)
+  visitas   Visita[]
+}
+
+model Visita {
+  id          Int          @id @default(autoincrement())
+  interesseId Int
+  dataHora    DateTime
+  status      StatusVisita @default(PROPOSTA)
+
+  interesse Interesse @relation(fields: [interesseId], references: [id], onDelete: Cascade)
+}
+
+// ===== Convivência =====
+
+model ProcuraColega {
+  id           Int         @id @default(autoincrement())
+  estudanteId  Int
+  campusId     Int
+  orcamentoMax Float
+  tipoDesejado TipoMoradia
+  dataMudanca  DateTime
+  descricao    String?
+  ativa        Boolean     @default(true)
+
+  estudante Estudante       @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+  campus    Campus          @relation(fields: [campusId], references: [id])
+  convites  ConviteColega[]
+}
+
+model ConviteColega {
+  id          Int           @id @default(autoincrement())
+  remetenteId Int
+  procuraId   Int
+  mensagem    String
+  status      StatusConvite @default(PENDENTE)
+  criadoEm    DateTime      @default(now())
+
+  remetente Estudante     @relation(fields: [remetenteId], references: [usuarioId], onDelete: Cascade)
+  procura   ProcuraColega @relation(fields: [procuraId], references: [id], onDelete: Cascade)
+}
+
+model Favorito {
+  estudanteId Int
+  moradiaId   Int
+  criadoEm    DateTime @default(now())
+
+  estudante Estudante @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+  moradia   Moradia   @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+
+  @@id([estudanteId, moradiaId])
+}
+
+// ===== Confiança e moderação =====
+
+model Avaliacao {
+  id                 Int      @id @default(autoincrement())
+  estudanteId        Int
+  moradiaId          Int
+  notaCustoBeneficio Int
+  notaLocalizacao    Int
+  notaConservacao    Int
+  notaConvivencia    Int?
+  comentario         String?
+  respostaAnunciante String?
+  criadoEm           DateTime @default(now())
+
+  estudante Estudante @relation(fields: [estudanteId], references: [usuarioId], onDelete: Cascade)
+  moradia   Moradia   @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+}
+
+model Denuncia {
+  id            Int            @id @default(autoincrement())
+  denuncianteId Int
+  moradiaId     Int
+  moderadorId   Int?
+  motivo        MotivoDenuncia
+  descricao     String?
+  status        StatusDenuncia @default(PENDENTE)
+  justificativa String?
+  criadoEm      DateTime       @default(now())
+  resolvidaEm   DateTime?
+
+  denunciante Usuario  @relation("Denunciante", fields: [denuncianteId], references: [id])
+  moderador   Usuario? @relation("Moderador", fields: [moderadorId], references: [id])
+  moradia     Moradia  @relation(fields: [moradiaId], references: [id], onDelete: Cascade)
+}
