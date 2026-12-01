@@ -5,6 +5,20 @@ import path from 'node:path';
 import { z } from 'zod';
 import { novaMoradiaSchema, type NovaMoradiaDTO } from '../src/dtos/moradia';
 
+/** Catálogo de comodidades criado pelo seed. As moradias de demonstração só podem usar estes nomes. */
+export const COMODIDADES = [
+  'Internet',
+  'Garagem',
+  'Lavanderia',
+  'Mobiliada',
+  'Ar-condicionado',
+  'Cozinha equipada',
+  'Área de estudo',
+  'Quintal',
+  'Elevador',
+  'Banheiro privativo',
+];
+
 const anuncianteSchema = z.object({
   nome: z.string().trim().min(3, 'Nome do anunciante muito curto.'),
   email: z.string().trim().toLowerCase().email('E-mail do anunciante inválido.'),
@@ -44,8 +58,18 @@ export function lerDadosDemo(arquivo: string): ItemDemo[] {
       return;
     }
     const { anunciante, ...moradia } = r.data;
+    // Mesma regra do MoradiaService (nome sem diferenciar maiúsculas), checada aqui para falhar antes do seed.
+    const catalogo = new Set(COMODIDADES.map((c) => c.toLowerCase()));
+    for (const nome of moradia.comodidades) {
+      if (!catalogo.has(nome.toLowerCase())) {
+        problemas.push(`${rotulo}, campo comodidades: "${nome}" não existe no catálogo.`);
+      }
+    }
     itens.push({ anunciante, moradia });
   });
+  if (problemas.some((p) => p.includes('não existe no catálogo'))) {
+    problemas.push(`Comodidades aceitas: ${COMODIDADES.join(', ')}.`);
+  }
   if (problemas.length) throw new Error(`Problemas em ${path.basename(arquivo)}:\n- ${problemas.join('\n- ')}`);
   return itens;
 }

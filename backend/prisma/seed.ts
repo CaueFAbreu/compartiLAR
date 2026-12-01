@@ -5,7 +5,7 @@ import { repositoriosPrisma } from '../src/container';
 import { MoradiaService } from '../src/services/MoradiaService';
 import { CalculadoraDistancia } from '../src/shared/CalculadoraDistancia';
 import { SenhaHasher } from '../src/shared/SenhaHasher';
-import { arquivoDemo, lerDadosDemo } from './demo';
+import { arquivoDemo, COMODIDADES, lerDadosDemo } from './demo';
 
 const prisma = new PrismaClient();
 
@@ -35,17 +35,6 @@ const cursosPorCampus: Record<string, string[]> = {
   Glória: ['Engenharia de Produção', 'Medicina Veterinária'],
 };
 
-const comodidades = [
-  'Internet',
-  'Garagem',
-  'Lavanderia',
-  'Mobiliada',
-  'Ar-condicionado',
-  'Cozinha equipada',
-  'Área de estudo',
-  'Quintal',
-];
-
 async function dadosDeReferencia() {
   for (const c of campi) {
     const campus = await prisma.campus.upsert({
@@ -58,7 +47,7 @@ async function dadosDeReferencia() {
       if (!existente) await prisma.curso.create({ data: { nome, campusId: campus.id } });
     }
   }
-  for (const nome of comodidades) {
+  for (const nome of COMODIDADES) {
     await prisma.comodidade.upsert({ where: { nome }, update: {}, create: { nome } });
   }
 }

@@ -94,7 +94,7 @@
     "numMoradores": 3,
     "divisaoDespesas": "Água, energia e internet divididas igualmente entre os moradores",
     "mobiliaInclusa": "Camas, guarda-roupas, mesas de estudo e armários",
-    "comodidades": ["Internet", "Lavanderia", "Garagem", "Sala compartilhada"],
+    "comodidades": ["Internet", "Lavanderia", "Garagem"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1783265296839-3eb624ce6cac?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
       { "url": "https://images.unsplash.com/photo-1778145792155-708f364bd772?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
@@ -148,7 +148,7 @@
     "numMoradores": 3,
     "divisaoDespesas": "Água, energia e internet divididas entre os moradores",
     "mobiliaInclusa": "Camas, guarda-roupas e mesas de estudo",
-    "comodidades": ["Internet", "Garagem", "Lavanderia", "Sala de estudos"],
+    "comodidades": ["Internet", "Garagem", "Lavanderia", "Área de estudo"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1787108171484-99e484585223?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
       { "url": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80", "comodo": "Quarto" },
@@ -227,7 +227,7 @@
     "numMoradores": 0,
     "divisaoDespesas": null,
     "mobiliaInclusa": "Cama, guarda-roupa, frigobar e fogão",
-    "comodidades": ["Internet", "Mobiliada", "Cozinha", "Banheiro privativo"],
+    "comodidades": ["Internet", "Mobiliada", "Cozinha equipada", "Banheiro privativo"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1665406419379-610c40cf2001?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
       { "url": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80", "comodo": "Quarto" },
@@ -253,7 +253,7 @@
     "numMoradores": 2,
     "divisaoDespesas": "Água e energia divididas entre os moradores",
     "mobiliaInclusa": "Cama, guarda-roupa e escrivaninha",
-    "comodidades": ["Internet", "Cozinha compartilhada", "Lavanderia"],
+    "comodidades": ["Internet", "Cozinha equipada", "Lavanderia"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", "comodo": "Fachada" },
       { "url": "https://images.unsplash.com/photo-1698945298325-8902550a45dd?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
@@ -279,7 +279,7 @@
     "numMoradores": 2,
     "divisaoDespesas": "Despesas divididas igualmente entre as moradoras",
     "mobiliaInclusa": "Cama, guarda-roupa e mesa de estudos",
-    "comodidades": ["Internet", "Cozinha equipada", "Área de estudos"],
+    "comodidades": ["Internet", "Cozinha equipada", "Área de estudo"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1467385829985-2b0fb82b5193?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
       { "url": "https://images.unsplash.com/photo-1785486250394-868889952dcd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
