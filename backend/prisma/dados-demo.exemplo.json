@@ -18,7 +18,7 @@
     "comodidades": ["Internet", "Lavanderia", "Quintal"],
     "fotos": [
       { "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", "comodo": "Fachada" },
-      { "url": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1781572725438-ac8c41476752?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
       { "url": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80", "comodo": "Cozinha" }
     ],
     "vagas": [
@@ -44,9 +44,9 @@
     "mobiliaInclusa": "Cama box e guarda-roupa",
     "comodidades": ["Internet", "Garagem", "Área de estudo"],
     "fotos": [
-      { "url": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80", "comodo": "Sala" },
-      { "url": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&q=80", "comodo": "Quarto" },
-      { "url": "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&q=80", "comodo": "Área comum" }
+      { "url": "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&q=80", "comodo": "Sala" },
+      { "url": "https://plus.unsplash.com/premium_photo-1670076505419-99468d952c61?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1501256362032-b72b7b1bf58d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Área comum" }
     ],
     "vagas": [
       { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 800, "valorContas": 150, "valorCondominio": null, "disponivelEm": "2026-12-20" }
@@ -70,12 +70,249 @@
     "mobiliaInclusa": "Cama, frigobar, fogão e mesa",
     "comodidades": ["Internet", "Mobiliada", "Ar-condicionado"],
     "fotos": [
-      { "url": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80", "comodo": "Ambiente" },
-      { "url": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80", "comodo": "Cozinha" },
-      { "url": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80", "comodo": "Quarto" }
+      { "url": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80", "comodo": "Ambiente" },
+      { "url": "https://images.unsplash.com/photo-1771287490583-ab03482ba338?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Cozinha" },
+      { "url": "https://images.unsplash.com/photo-1501256362032-b72b7b1bf58d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" }
     ],
     "vagas": [
       { "tipoQuarto": null, "valorAluguel": 950, "valorContas": 100, "valorCondominio": 60, "disponivelEm": "2027-01-05" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Bruno Almeida", "email": "bruno.demo@ufu.br", "telefone": "(34) 90000-0003" },
+    "tipo": "REPUBLICA",
+    "modalidade": "VAGAS",
+    "titulo": "República Conexão, pertinho do Campus Santa Mônica",
+    "descricao": "República masculina com ambiente descontraído, sala ampla e cozinha equipada. Ideal para estudantes que procuram dividir despesas e fazer amizades.",
+    "endereco": { "logradouro": "Rua Francisco Vicente Ferreira", "numero": "320", "bairro": "Santa Mônica", "cep": "38408-102", "complemento": null },
+    "latitude": -18.9195,
+    "longitude": -48.2570,
+    "publico": "MASCULINO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 3,
+    "divisaoDespesas": "Água, energia e internet divididas igualmente entre os moradores",
+    "mobiliaInclusa": "Camas, guarda-roupas, mesas de estudo e armários",
+    "comodidades": ["Internet", "Lavanderia", "Garagem", "Sala compartilhada"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1783265296839-3eb624ce6cac?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1778145792155-708f364bd772?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1628797285815-453c1d0d21e3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Cozinha" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 750, "valorContas": 130, "valorCondominio": null, "disponivelEm": "2027-01-10" },
+      { "tipoQuarto": "COMPARTILHADO", "valorAluguel": 550, "valorContas": 130, "valorCondominio": null, "disponivelEm": "2027-01-10" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Ana Beatriz Santos", "email": "ana.demo@ufu.br", "telefone": "(34) 90000-0004" },
+    "tipo": "REPUBLICA",
+    "modalidade": "VAGAS",
+    "titulo": "República Flores, ambiente feminino no Santa Mônica",
+    "descricao": "República feminina organizada, com quintal, cozinha espaçosa e ambiente tranquilo. Ótima opção para estudantes que valorizam convivência e organização.",
+    "endereco": { "logradouro": "Rua Antônio Alves dos Santos", "numero": "215", "bairro": "Santa Mônica", "cep": "38408-100", "complemento": null },
+    "latitude": -18.9175,
+    "longitude": -48.2560,
+    "publico": "FEMININO",
+    "aceitaPet": true,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 4,
+    "divisaoDespesas": "Despesas de água, energia e internet divididas igualmente",
+    "mobiliaInclusa": "Cama, guarda-roupa, escrivaninha e ventilador",
+    "comodidades": ["Internet", "Quintal", "Lavanderia", "Cozinha equipada"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1609859419072-9bf20f29b828?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1747227798754-c7bd3ad01319?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 700, "valorContas": 110, "valorCondominio": null, "disponivelEm": "2027-01-20" },
+      { "tipoQuarto": "COMPARTILHADO", "valorAluguel": 500, "valorContas": 110, "valorCondominio": null, "disponivelEm": "2027-02-01" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Lucas Ferreira", "email": "lucas.demo@ufu.br", "telefone": "(34) 90000-0001" },
+    "tipo": "REPUBLICA",
+    "modalidade": "VAGAS",
+    "titulo": "República Universitária, próximo à UFU",
+    "descricao": "Casa compartilhada por estudantes de diferentes cursos. Possui sala de convivência, cozinha completa e espaço para estudos. Ambiente misto e tranquilo.",
+    "endereco": { "logradouro": "Rua João Balbino", "numero": "480", "bairro": "Segismundo Pereira", "cep": "38408-342", "complemento": null },
+    "latitude": -18.9250,
+    "longitude": -48.2490,
+    "publico": "MISTO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 3,
+    "divisaoDespesas": "Água, energia e internet divididas entre os moradores",
+    "mobiliaInclusa": "Camas, guarda-roupas e mesas de estudo",
+    "comodidades": ["Internet", "Garagem", "Lavanderia", "Sala de estudos"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1787108171484-99e484585223?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Sala" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 680, "valorContas": 125, "valorCondominio": null, "disponivelEm": "2027-02-01" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Bruno Almeida", "email": "bruno.demo@ufu.br", "telefone": "(34) 90000-0003" },
+    "tipo": "REPUBLICA",
+    "modalidade": "VAGAS",
+    "titulo": "República dos Amigos, perto do Campus Educação Física",
+    "descricao": "República masculina com quartos compartilhados, cozinha equipada e sala de convivência. Boa localização para estudantes que frequentam o campus.",
+    "endereco": { "logradouro": "Rua Benjamin Constant", "numero": "1450", "bairro": "Aparecida", "cep": "38400-678", "complemento": null },
+    "latitude": -18.9055,
+    "longitude": -48.2630,
+    "publico": "MASCULINO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 4,
+    "divisaoDespesas": "Contas divididas igualmente entre os moradores",
+    "mobiliaInclusa": "Camas, armários e mesas",
+    "comodidades": ["Internet", "Cozinha equipada", "Lavanderia"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1762117360944-82ad090fffb5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1765766601467-30b5937fe417?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1560185008-b033106af5c3?w=1200&q=80", "comodo": "Sala" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "COMPARTILHADO", "valorAluguel": 480, "valorContas": 100, "valorCondominio": null, "disponivelEm": "2027-01-15" },
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 720, "valorContas": 100, "valorCondominio": null, "disponivelEm": "2027-01-15" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Mariana Costa", "email": "mariana.demo@ufu.br", "telefone": "(34) 90000-0002" },
+    "tipo": "APARTAMENTO",
+    "modalidade": "IMOVEL_INTEIRO",
+    "titulo": "Apartamento completo no bairro Brasil",
+    "descricao": "Apartamento mobiliado com dois quartos, cozinha planejada e sala arejada. Próximo ao comércio e com fácil acesso ao Campus Umuarama.",
+    "endereco": { "logradouro": "Rua Rio de Janeiro", "numero": "630", "bairro": "Brasil", "cep": "38400-648", "complemento": "Apartamento 201" },
+    "latitude": -18.8910,
+    "longitude": -48.2580,
+    "publico": "MISTO",
+    "aceitaPet": true,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 0,
+    "divisaoDespesas": null,
+    "mobiliaInclusa": "Armários planejados, fogão, geladeira e sofá",
+    "comodidades": ["Internet", "Garagem", "Cozinha equipada", "Elevador"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1669236392098-133cf2fe76af?q=80&w=783&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1629042306558-7d1e15cc02fa?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": null, "valorAluguel": 1150, "valorContas": 180, "valorCondominio": 250, "disponivelEm": "2027-01-05" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Ana Beatriz Santos", "email": "ana.demo@ufu.br", "telefone": "(34) 90000-0004" },
+    "tipo": "KITNET",
+    "modalidade": "IMOVEL_INTEIRO",
+    "titulo": "Kitnet prática e mobiliada no bairro Aparecida",
+    "descricao": "Kitnet compacta, com ambiente integrado, banheiro privativo e cozinha. Ideal para estudante que procura privacidade e praticidade.",
+    "endereco": { "logradouro": "Rua dos Pereiras", "numero": "95", "bairro": "Aparecida", "cep": "38400-766", "complemento": "Unidade 2" },
+    "latitude": -18.9030,
+    "longitude": -48.2660,
+    "publico": "MISTO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 0,
+    "divisaoDespesas": null,
+    "mobiliaInclusa": "Cama, guarda-roupa, frigobar e fogão",
+    "comodidades": ["Internet", "Mobiliada", "Cozinha", "Banheiro privativo"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1665406419379-610c40cf2001?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": null, "valorAluguel": 900, "valorContas": 120, "valorCondominio": null, "disponivelEm": "2027-02-10" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Bruno Almeida", "email": "bruno.demo@ufu.br", "telefone": "(34) 90000-0003" },
+    "tipo": "QUARTO",
+    "modalidade": "VAGAS",
+    "titulo": "Quarto individual próximo ao Campus Glória",
+    "descricao": "Quarto individual em residência familiar, com banheiro compartilhado e acesso à cozinha. Ambiente sossegado, indicado para estudantes.",
+    "endereco": { "logradouro": "Rua das Paineiras", "numero": "210", "bairro": "Jardim das Palmeiras", "cep": "38412-180", "complemento": null },
+    "latitude": -18.9510,
+    "longitude": -48.2150,
+    "publico": "MISTO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 2,
+    "divisaoDespesas": "Água e energia divididas entre os moradores",
+    "mobiliaInclusa": "Cama, guarda-roupa e escrivaninha",
+    "comodidades": ["Internet", "Cozinha compartilhada", "Lavanderia"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1698945298325-8902550a45dd?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1759239572496-4ec13e7643d6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Cozinha" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 600, "valorContas": 100, "valorCondominio": null, "disponivelEm": "2027-01-15" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Mariana Costa", "email": "mariana.demo@ufu.br", "telefone": "(34) 90000-0002" },
+    "tipo": "QUARTO",
+    "modalidade": "VAGAS",
+    "titulo": "Quarto mobiliado para estudante no bairro Brasil",
+    "descricao": "Quarto individual em apartamento compartilhado com outras estudantes. Possui boa iluminação, internet e espaço para estudos.",
+    "endereco": { "logradouro": "Rua Pará", "numero": "380", "bairro": "Brasil", "cep": "38400-654", "complemento": "Apartamento 101" },
+    "latitude": -18.8900,
+    "longitude": -48.2590,
+    "publico": "FEMININO",
+    "aceitaPet": false,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 2,
+    "divisaoDespesas": "Despesas divididas igualmente entre as moradoras",
+    "mobiliaInclusa": "Cama, guarda-roupa e mesa de estudos",
+    "comodidades": ["Internet", "Cozinha equipada", "Área de estudos"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1467385829985-2b0fb82b5193?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1785486250394-868889952dcd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1634045924031-98026a4557c4?q=80&w=1007&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": "INDIVIDUAL", "valorAluguel": 680, "valorContas": 120, "valorCondominio": null, "disponivelEm": "2027-02-15" }
+    ]
+  },
+  {
+    "anunciante": { "nome": "Ana Beatriz Santos", "email": "ana.demo@ufu.br", "telefone": "(34) 90000-0004" },
+    "tipo": "CASA",
+    "modalidade": "IMOVEL_INTEIRO",
+    "titulo": "Casa espaçosa com quintal no bairro Santa Mônica",
+    "descricao": "Casa independente com três quartos, sala ampla, cozinha e quintal. Boa opção para estudantes que desejam alugar o imóvel inteiro e dividir os custos.",
+    "endereco": { "logradouro": "Rua João Naves de Ávila", "numero": "1750", "bairro": "Santa Mônica", "cep": "38408-100", "complemento": null },
+    "latitude": -18.9200,
+    "longitude": -48.2590,
+    "publico": "MISTO",
+    "aceitaPet": true,
+    "permiteFumar": false,
+    "permiteVisitas": true,
+    "numMoradores": 0,
+    "divisaoDespesas": null,
+    "mobiliaInclusa": "Armários, fogão, geladeira e camas",
+    "comodidades": ["Quintal", "Garagem", "Lavanderia", "Cozinha equipada"],
+    "fotos": [
+      { "url": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80", "comodo": "Fachada" },
+      { "url": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80", "comodo": "Quarto" },
+      { "url": "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&q=80", "comodo": "Área comum" }
+    ],
+    "vagas": [
+      { "tipoQuarto": null, "valorAluguel": 1200, "valorContas": 200, "valorCondominio": null, "disponivelEm": "2027-03-01" }
     ]
   }
 ]
