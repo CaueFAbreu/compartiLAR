@@ -82,7 +82,7 @@ O backend segue a arquitetura em camadas descrita na seção 1.1. O schema do ba
 
 A qualidade do MVP foi verificada em quatro níveis:
 
-- **Testes automatizados:** 106 testes unitários e de rotas cobrem as regras de negócio das histórias implementadas, inclusive os fluxos de extensão dos casos de uso (seção 1.4).
+- **Testes automatizados:** 110 testes unitários e de rotas cobrem as regras de negócio das histórias implementadas, inclusive os fluxos de extensão dos casos de uso (seção 1.4).
 - **Análise estática:** o ESLint e o compilador TypeScript, em modo estrito, verificam o backend e o frontend sem erros.
 - **Integração contínua:** a cada envio de código ao GitHub, o GitHub Actions instala as dependências do zero e executa a verificação de tipos, a análise estática, os testes, a compilação do backend e do frontend, as migrations e a carga dos dados de demonstração. O resultado aparece no selo do `README.md`.
 - **Teste de ponta a ponta no navegador:** um roteiro automatizado (pasta `e2e/` do repositório) abre o sistema no navegador e percorre o caminho principal: cadastro, confirmação, anúncio, busca, login e interesse. Esse teste encontrou um defeito que os testes unitários não detectavam: o formulário de anúncio era enviado antes da última etapa. O defeito foi corrigido, e o roteiro passou a verificar esse caso.

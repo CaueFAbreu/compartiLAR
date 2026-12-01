@@ -75,7 +75,7 @@ O quadro a seguir indica, para cada história de usuário, os métodos que a imp
 
 ## 1.4 Testes automatizados por história
 
-Cada história implementada tem testes unitários dos services (com repositórios em memória) e testes das rotas HTTP. Ao todo são 106 testes automatizados, todos passando na versão entregue.
+Cada história implementada tem testes unitários dos services (com repositórios em memória) e testes das rotas HTTP. Ao todo são 110 testes automatizados, todos passando na versão entregue.
 
 <!-- quadro: Testes automatizados de cada história implementada -->
 | História | Arquivos de teste | O que verificam |
