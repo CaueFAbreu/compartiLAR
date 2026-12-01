@@ -1,7 +1,9 @@
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-import type { ReactNode } from 'react';
-import { Circle, CircleMarker, MapContainer, Marker, TileLayer, Tooltip, useMapEvents } from 'react-leaflet';
+import 'react-leaflet-cluster/dist/assets/MarkerCluster.css';
+import L, { type LeafletEventHandlerFnMap } from 'leaflet';
+import { useEffect, type ReactNode } from 'react';
+import { Circle, CircleMarker, MapContainer, Marker, Pane, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 import type { Campus } from '../tipos';
 
 /** Centro de Uberlândia, entre os campi Santa Mônica e Umuarama. */
@@ -27,18 +29,21 @@ export function MapaBase({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {campi.map((c) => (
-        <CircleMarker
-          key={c.id}
-          center={[c.latitude, c.longitude]}
-          radius={9}
-          pathOptions={{ color: '#17211f', weight: 2, fillColor: '#ffffff', fillOpacity: 1 }}
-        >
-          <Tooltip permanent direction="top" offset={[0, -8]}>
-            Campus {c.nome}
-          </Tooltip>
-        </CircleMarker>
-      ))}
+      {/* Camada própria, abaixo dos marcadores de preço (600): o nome do campus nunca cobre um preço. */}
+      <Pane name="campi" style={{ zIndex: 450 }}>
+        {campi.map((c) => (
+          <CircleMarker
+            key={c.id}
+            center={[c.latitude, c.longitude]}
+            radius={9}
+            pathOptions={{ color: '#17211f', weight: 2, fillColor: '#ffffff', fillOpacity: 1 }}
+          >
+            <Tooltip permanent direction="top" offset={[0, -8]} pane="campi">
+              Campus {c.nome}
+            </Tooltip>
+          </CircleMarker>
+        ))}
+      </Pane>
       {children}
     </MapContainer>
   );
@@ -61,22 +66,53 @@ export function MarcadorPreco({
   longitude,
   texto,
   ativo = false,
-  onClick,
+  eventos,
   children,
 }: {
   latitude: number;
   longitude: number;
   texto: string;
   ativo?: boolean;
-  onClick?: () => void;
+  eventos?: LeafletEventHandlerFnMap;
   children?: ReactNode;
 }) {
   const icone = L.divIcon({ className: '', html: `<span class="marcador-preco${ativo ? ' ativo' : ''}">${texto}</span>`, iconSize: [0, 0] });
   return (
-    <Marker position={[latitude, longitude]} icon={icone} eventHandlers={onClick ? { click: onClick } : undefined} keyboard>
+    <Marker position={[latitude, longitude]} icon={icone} eventHandlers={eventos} keyboard riseOnHover>
       {children}
     </Marker>
   );
+}
+
+/** Bolha com a quantidade de moradias de um grupo; clicar aproxima o mapa e separa os preços. */
+function iconeGrupo(grupo: { getChildCount(): number }) {
+  const n = grupo.getChildCount();
+  return L.divIcon({
+    className: '',
+    html: `<span class="grupo-mapa" title="${n} moradias: clique para aproximar">${n}</span>`,
+    iconSize: [40, 40],
+  });
+}
+
+/** Agrupa marcadores de preço próximos, para que não fiquem empilhados e ilegíveis (US08). */
+export function GrupoMarcadores({ children }: { children: ReactNode }) {
+  return (
+    <MarkerClusterGroup maxClusterRadius={60} showCoverageOnHover={false} iconCreateFunction={iconeGrupo}>
+      {children}
+    </MarkerClusterGroup>
+  );
+}
+
+/** Enquadra o mapa para mostrar todos os pontos (com folga), refeito quando os pontos mudam. */
+export function EnquadrarPontos({ pontos }: { pontos: { latitude: number; longitude: number }[] }) {
+  const mapa = useMap();
+  const chave = pontos.map((p) => `${p.latitude},${p.longitude}`).join(';');
+  useEffect(() => {
+    if (!chave) return;
+    const limites = L.latLngBounds(chave.split(';').map((par) => par.split(',').map(Number) as [number, number]));
+    mapa.fitBounds(limites, { padding: [48, 48], maxZoom: 15 });
+  }, [mapa, chave]);
+  return null;
 }
 
 /** Ponto exato escolhido pelo anunciante ao clicar no mapa (US05). */

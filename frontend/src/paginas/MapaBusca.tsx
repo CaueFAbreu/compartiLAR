@@ -1,10 +1,10 @@
-import { Fragment } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Popup } from 'react-leaflet';
 import { api } from '../api';
 import { useCatalogo } from '../catalogo';
 import { AlternarVisao, BarraBusca, PainelFiltros } from '../componentes/Filtros';
-import { MapaBase, MarcadorPreco, RegiaoAproximada } from '../componentes/Mapa';
+import { EnquadrarPontos, GrupoMarcadores, MapaBase, MarcadorPreco, RegiaoAproximada } from '../componentes/Mapa';
 import { Aviso } from '../componentes/ui';
 import { formatarDistancia, formatarMoeda, rotuloOferta } from '../formatos';
 import type { PontoMapa } from '../tipos';
@@ -16,6 +16,9 @@ export function MapaBusca() {
   const consulta = params.toString();
   const { dados, erro } = useCarregar(() => api.get<PontoMapa[]>(`/moradias/mapa?${consulta}`), consulta);
   const { campi } = useCatalogo();
+  // Moradia com o popup aberto: só ela mostra o círculo de região aproximada.
+  const [aberta, setAberta] = useState<number | null>(null);
+  const pontoAberto = dados?.find((p) => p.id === aberta);
 
   return (
     <div className="flex flex-col gap-6">
@@ -31,14 +34,27 @@ export function MapaBusca() {
           {erro && <Aviso tipo="erro">{erro}</Aviso>}
           <p className="text-sm text-suave">
             {dados ? `${dados.length} ${dados.length === 1 ? 'moradia' : 'moradias'} no mapa. ` : ''}
-            Os círculos mostram a região aproximada; o endereço exato só é liberado depois que o anunciante aceita o
-            interesse.
+            Clique num preço para ver a região aproximada; o endereço exato só é liberado depois que o anunciante aceita
+            o interesse.
           </p>
           <MapaBase campi={campi} className="h-[36rem]">
-            {dados?.map((p) => (
-              <Fragment key={p.id}>
-                <RegiaoAproximada latitude={p.latitude} longitude={p.longitude} raio={p.raioMetros} />
-                <MarcadorPreco latitude={p.latitude} longitude={p.longitude} texto={formatarMoeda(p.valor)}>
+            {dados && <EnquadrarPontos pontos={dados} />}
+            {pontoAberto && (
+              <RegiaoAproximada latitude={pontoAberto.latitude} longitude={pontoAberto.longitude} raio={pontoAberto.raioMetros} />
+            )}
+            <GrupoMarcadores>
+              {dados?.map((p) => (
+                <MarcadorPreco
+                  key={p.id}
+                  latitude={p.latitude}
+                  longitude={p.longitude}
+                  texto={formatarMoeda(p.valor)}
+                  ativo={p.id === aberta}
+                  eventos={{
+                    popupopen: () => setAberta(p.id),
+                    popupclose: () => setAberta((atual) => (atual === p.id ? null : atual)),
+                  }}
+                >
                   <Popup>
                     <div className="flex min-w-48 flex-col gap-1">
                       <span className="text-xs font-semibold uppercase text-suave">{rotuloOferta(p.tipo, p.modalidade)}</span>
@@ -58,8 +74,8 @@ export function MapaBusca() {
                     </div>
                   </Popup>
                 </MarcadorPreco>
-              </Fragment>
-            ))}
+              ))}
+            </GrupoMarcadores>
           </MapaBase>
         </section>
       </div>

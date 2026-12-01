@@ -61,6 +61,23 @@ h3 {
 .marcador-preco.ativo {
   background: var(--color-tinta);
 }
+.grupo-mapa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--color-acento);
+  border: 3px solid #fff;
+  color: #fff;
+  font: 700 14px/1 var(--font-sans);
+  box-shadow: 0 0 0 4px rgb(15 107 92 / 0.25), 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.grupo-mapa:hover {
+  background: var(--color-acento-forte);
+}
 .leaflet-container {
   font-family: var(--font-sans);
 }
