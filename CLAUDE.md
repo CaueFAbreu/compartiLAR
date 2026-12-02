@@ -11,24 +11,25 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
 - Claude escreve o código, roda lint/testes e mostra a saída;
 - Cauê revisa em checkpoints por fatia; decisões de produto continuam sendo perguntadas.
 
-## Situação (30/11/2026, fim do dia)
+## Situação (01/12/2026, fim do dia)
 
-- **Prazo da Entrega 02: 01/12/2026, 23:59.**
-- MVP completo e no GitHub: US01, US03, US05, US07, US08, US09, US10; 110 testes; CI verde.
-- Documento gerado (17 p.), falta só o link do vídeo. Revisão de fechamento feita e corrigida
-  (diagrama de domínio confere campo a campo com o schema; simplificações completas; E2E versionado).
-- Entrega 01 concluída (parte do João também). Da Entrega 02, o João já mandou as coordenadas dos campi.
+- **Entregas 01 e 02 enviadas.** A Entrega 02 foi enviada em 01/12, antes das 23:59 (opção A: só o
+  documento `entrega/compartiLAR-Entrega02.pdf`, 18 p., com o vídeo e o repositório na seção 2).
+- Vídeo de demonstração (feito pelo João): https://youtu.be/48zRKKD0mQc
+- MVP no GitHub: US01, US03, US05, US07, US08, US09, US10; 110 testes; CI verde.
+- O PDF do João (capa + links de vídeo e GitHub) não foi enviado; está guardado em
+  `entrega/Entrega02-Joao-video-repositorio.pdf` (pasta ignorada pelo Git).
+- Não há próximos passos obrigatórios; o que pode continuar está em "Ideias para depois".
 
-## Próximos passos (01/12)
+## Fechamento da Entrega 02 (01/12)
 
 - [x] Dados do João recebidos (commit `5f89337`, direto no `dados-demo.exemplo.json`, 12 moradias).
   Quebravam o CI (7 comodidades fora do catálogo); corrigido em `9c1876d`: sinônimos normalizados,
   "Elevador" e "Banheiro privativo" no catálogo (agora `COMODIDADES` em `prisma/demo.ts`), e o
   `demo:validar` confere comodidades (110 testes; CI verde). `db:reset` feito: 12 moradias no dev.db.
-- [ ] (opcional) `npm run capturas` em `e2e/` para as telas do documento usarem os dados do João
-- [ ] ~15h: revisar o roteiro do João
-- [ ] até 22h: link do vídeo → em `docs/gerador`: `npm run entrega02 -- --video=URL` e `npm run pdf02`
-  → conferir o PDF → enviar até 23:59
+- [x] Capturas do documento refeitas com os dados do João (`d1ee49e`, `e782b21`)
+- [x] Documento regerado com o link do vídeo (`npm run entrega02 -- --video=URL` e `npm run pdf02`)
+  e enviado
 
 ## Entrega 02 — o que o enunciado pede
 
@@ -87,8 +88,8 @@ Prazo curto, então vale o **modo entrega** só para esta etapa:
   → `entrega/compartiLAR-Entrega02.docx` e `.pdf` (17 páginas). Sem o --video, sai "[LINK VIDEO PENDENTE]".
 - [x] CI no GitHub Actions (`.github/workflows/ci.yml`): backend (tsc, lint, testes, build,
   migrate deploy, seed) e frontend (lint, build); passos simulados num clone limpo, todos ok
-- [ ] Regerar o documento com o link do vídeo (quando o João mandar) e enviar
-- [ ] Vídeo de demonstração (João?) e envio
+- [x] Regerar o documento com o link do vídeo e enviar (01/12)
+- [x] Vídeo de demonstração (João) e envio (01/12)
 
 ## Ideias para depois
 
